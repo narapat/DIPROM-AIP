@@ -29,4 +29,5 @@ DIPROM-AIP คือโครงการคิดค้น วิเครา�
 | `docs/mvp-modules-and-ux.md` | โมดูลของ MVP, ประสบการณ์ใช้งานสำหรับป้าสมใจ และตาราง User Story (JTBD) ที่ลิงก์ไปยัง GitHub Issues |
 | `docs/ai-suggestion-guardrails.md` | การกำกับ AI Suggestion ให้ทุกคำแนะนำมีแหล่งที่มาจริง (Grounded AI) |
 | `docs/sustainability-esg-eudr-carbon.md` | การออกแบบ ESG, EUDR และคาร์บอนฟุตพริ้นต์ พร้อมแหล่งอ้างอิง |
+| `docs/architecture/` | เอกสารสถาปัตยกรรมตาม TOGAF: วิสัยทัศน์ ธุรกิจ (Business) ข้อมูล (Data, PostgreSQL) แอปพลิเคชัน (Application) และเทคโนโลยี (Technology) พร้อมแผนภาพ Mermaid |
 | `.github/ISSUE_TEMPLATE/user-story.yml` | แบบฟอร์ม Issue สำหรับ User Story (JTBD) |
