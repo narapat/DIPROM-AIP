@@ -70,7 +70,7 @@ flowchart LR
 |---|---|---|
 | **LINE LIFF Web App** | หน้าจอหลักของป้าสมใจ 3 ปุ่มใหญ่ ✅ · ทำงานแบบ PWA เก็บรูปในเครื่องเมื่อเน็ตหลุด ⚠️ | ล็อกอินด้วย LINE Login ไม่ต้องตั้งรหัสผ่าน ✅ |
 | **LINE OA Chat** | ส่งรูปบิลหรือเสียงเข้าแชตได้เลย · แจ้งเตือนแผน 30 วัน · ส่งสรุปเข้ากลุ่ม | [#6](https://github.com/narapat/DIPROM-AIP/issues/6), [#10](https://github.com/narapat/DIPROM-AIP/issues/10), [#20](https://github.com/narapat/DIPROM-AIP/issues/20) |
-| **เว็บหลังบ้าน** | ผู้ดูแลเนื้อหาจัดการคลัง · เจ้าหน้าที่ DIPROM ดูกลุ่มที่ยินยอมแบบอ่านอย่างเดียว ดูรายงานรวม และส่งออก CSV/Excel · ผู้ดูแลระบบดูคุณภาพ AI | [#18](https://github.com/narapat/DIPROM-AIP/issues/18), [#19](https://github.com/narapat/DIPROM-AIP/issues/19) |
+| **เว็บหลังบ้าน** | ผู้ดูแลเนื้อหาจัดการคลัง · เจ้าหน้าที่ DIPROM ดูกลุ่มที่ยินยอมแบบอ่านอย่างเดียว ดูรายงานรวม และดาวน์โหลดรายงานผลงานจากการอบรมเป็น PDF · ผู้ดูแลระบบดูคุณภาพ AI | [#18](https://github.com/narapat/DIPROM-AIP/issues/18), [#19](https://github.com/narapat/DIPROM-AIP/issues/19), [#24](https://github.com/narapat/DIPROM-AIP/issues/24) |
 | **API Service** | ตรวจสิทธิ์ ตั้ง `app.tenant_id` ให้ RLS · CRUD ทุกโมดูล | ไม่เรียก LLM ระหว่างคำขอ ยกเว้นคำถามสด |
 | **LINE Webhook Handler** | รับเหตุการณ์จาก LINE ตรวจลายเซ็น แล้วใส่คิว | ตอบ LINE ภายในเวลาที่กำหนด |
 | **Worker** | อ่านบิล · คำนวณต้นทุน/คาร์บอน · สร้างและตรวจคำแนะนำ · สร้าง PDF · ตรวจวันหมดอายุแหล่งอ้างอิง · ส่งแจ้งเตือน | งานทำซ้ำได้อย่างปลอดภัย (Idempotent) |
@@ -138,7 +138,7 @@ flowchart TB
 | eudr | plot, raw_lot, lot_source | [#14](https://github.com/narapat/DIPROM-AIP/issues/14), [#15](https://github.com/narapat/DIPROM-AIP/issues/15) |
 | plan30 | action_plan, action_task | [#20](https://github.com/narapat/DIPROM-AIP/issues/20) |
 | ชั้น AI | source*, suggestion, citation, decision, ai_audit_log | [#16](https://github.com/narapat/DIPROM-AIP/issues/16)–[#19](https://github.com/narapat/DIPROM-AIP/issues/19) |
-| reporting | มุมมอง advisor_tenant_summary, program_aggregate (อ่านอย่างเดียว) | ยังไม่มี issue |
+| reporting | มุมมอง advisor_tenant_summary, program_aggregate (อ่านอย่างเดียว) + สร้าง PDF รายงานผลงานผ่านโมดูล document | [#24](https://github.com/narapat/DIPROM-AIP/issues/24) |
 | content (ระยะ 2) | – | [#22](https://github.com/narapat/DIPROM-AIP/issues/22), [#23](https://github.com/narapat/DIPROM-AIP/issues/23) |
 
 ---

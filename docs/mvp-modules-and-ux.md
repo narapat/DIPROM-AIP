@@ -145,6 +145,7 @@ _ฉบับร่างแรก 2 ธ.ค. 2569 · ต่อยอดจา�
 | US-10 | [#13](https://github.com/narapat/DIPROM-AIP/issues/13) | รายการแหล่งทุนและสินเชื่อสีเขียวที่อาจเข้าเกณฑ์ ห้ามเดาดอกเบี้ย | ป้าสมใจ | funding | ESG, AI มีที่มา | P1 |
 | US-17 | [#20](https://github.com/narapat/DIPROM-AIP/issues/20) | แผน 30 วันจากสิ่งที่ป้าเลือก พร้อมเตือนใน LINE | ป้าสมใจ | plan30 | – | P1 |
 | US-18 | [#21](https://github.com/narapat/DIPROM-AIP/issues/21) | บทบาทผู้ช่วย ให้ลูกหลานหรือเจ้าหน้าที่ดูและช่วยแก้ได้ | ป้าสมใจ | profile | – | P1 |
+| US-21 | [#24](https://github.com/narapat/DIPROM-AIP/issues/24) | เจ้าหน้าที่ DIPROM ดาวน์โหลดรายงานผลงานจากการอบรมเป็น PDF เพื่อส่งเสริมได้ถูกเรื่อง | เจ้าหน้าที่ DIPROM | reporting | AI มีที่มา | P1 |
 | US-11 | [#14](https://github.com/narapat/DIPROM-AIP/issues/14) | ปักหมุดแปลงสมาชิกและผูกล็อตวัตถุดิบกับแปลง (EUDR) | กลุ่มยาง/กาแฟ | eudr | EUDR | P2 |
 | US-12 | [#15](https://github.com/narapat/DIPROM-AIP/issues/15) | ส่งข้อมูลแปลงให้ผู้ซื้อในรูปแบบที่ระบบ EU รับได้ | กลุ่มยาง/กาแฟ | eudr | EUDR | P2 |
 | US-19 | [#22](https://github.com/narapat/DIPROM-AIP/issues/22) | ตรวจคำโฆษณาและข้ออ้างสีเขียวก่อนโพสต์ (กันฟอกเขียว) | น้องมุก | content | ESG, AI มีที่มา | P2 |
