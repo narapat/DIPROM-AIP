@@ -127,7 +127,30 @@ _ฉบับร่างแรก 2 ธ.ค. 2569 · ต่อยอดจา�
 
 **ป้ายที่ใช้:** `type:user-story` · `priority:P0/P1/P2` · `module:*` · `persona:*` · `theme:esg` `theme:carbon` `theme:eudr` `theme:ai-grounding`
 
-<!-- STORIES_TABLE -->
+| รหัส | Issue | เรื่อง | Persona | โมดูล | ธีม | ลำดับ |
+|---|---|---|---|---|---|---|
+| US-01 | [#4](https://github.com/narapat/DIPROM-AIP/issues/4) | เข้าใช้ผ่าน LINE ได้ทันที พร้อมข้อมูลกลุ่มจากวันอบรม | ป้าสมใจ | profile | – | P0 |
+| US-02 | [#5](https://github.com/narapat/DIPROM-AIP/issues/5) | ถ่ายรูปบิลแล้วระบบอ่านให้ ช่องที่อ่านไม่ออกต้องถาม ไม่เดา | ป้าสมใจ | records | AI มีที่มา, คาร์บอน | P0 |
+| US-04 | [#7](https://github.com/narapat/DIPROM-AIP/issues/7) | รู้ต้นทุนต่อซองและราคาขั้นต่ำที่ไม่ขาดทุน พร้อมลอง 'ถ้า...' | ป้าสมใจ | cost | AI มีที่มา | P0 |
+| US-05 | [#8](https://github.com/narapat/DIPROM-AIP/issues/8) | เห็นคาร์บอนต่อซองแบบประมาณการ ข้างต้นทุนต่อซอง | ป้าสมใจ | carbon-esg | คาร์บอน, AI มีที่มา | P0 |
+| US-09 | [#12](https://github.com/narapat/DIPROM-AIP/issues/12) | สร้างแผนธุรกิจพร้อมยื่นทุน รวมหัวข้อความยั่งยืน | ป้าสมใจ | funding | ESG, คาร์บอน, AI มีที่มา | P0 |
+| US-13 | [#16](https://github.com/narapat/DIPROM-AIP/issues/16) | การ์ดคำแนะนำ AI แสดงที่มาทุกครั้ง กดดูต้นฉบับและอ่านให้ฟังได้ | ป้าสมใจ | ai-platform | AI มีที่มา | P0 |
+| US-14 | [#17](https://github.com/narapat/DIPROM-AIP/issues/17) | ไม่มีที่มา = ไม่แนะนำ แสดง 'ยังไม่มีข้อมูลยืนยัน' และควรถามใคร | ป้าสมใจ | ai-platform | AI มีที่มา | P0 |
+| US-15 | [#18](https://github.com/narapat/DIPROM-AIP/issues/18) | คลังแหล่งอ้างอิงที่คนคัด มีวันหมดอายุและแจ้งเตือนเมื่อกฎเปลี่ยน | ผู้ดูแลเนื้อหา | ai-platform | AI มีที่มา, EUDR | P0 |
+| US-16 | [#19](https://github.com/narapat/DIPROM-AIP/issues/19) | ตัวตรวจที่มาอัตโนมัติและชุดทดสอบก่อนปล่อยคำแนะนำ | ทีมพัฒนา | ai-platform | AI มีที่มา | P0 |
+| US-03 | [#6](https://github.com/narapat/DIPROM-AIP/issues/6) | พูดบันทึกรายการแทนการพิมพ์ | ป้าสมใจ | records | – | P1 |
+| US-06 | [#9](https://github.com/narapat/DIPROM-AIP/issues/9) | เช็กลิสต์ ESG 12 ข้อ พร้อมหลักฐานที่ระบบเก็บให้ | ป้าสมใจ | carbon-esg | ESG | P1 |
+| US-07 | [#10](https://github.com/narapat/DIPROM-AIP/issues/10) | ส่งสรุปรายเดือนเข้ากลุ่ม LINE สมาชิก | ป้าสมใจ | finance | ESG | P1 |
+| US-08 | [#11](https://github.com/narapat/DIPROM-AIP/issues/11) | วิเคราะห์ธุรกิจ SWOT/PESTEL พร้อมสัญญาณที่มีหลักฐาน รวม ESG/EUDR/คาร์บอน | ป้าสมใจ | diagnose | ESG, EUDR, AI มีที่มา | P1 |
+| US-10 | [#13](https://github.com/narapat/DIPROM-AIP/issues/13) | รายการแหล่งทุนและสินเชื่อสีเขียวที่อาจเข้าเกณฑ์ ห้ามเดาดอกเบี้ย | ป้าสมใจ | funding | ESG, AI มีที่มา | P1 |
+| US-17 | [#20](https://github.com/narapat/DIPROM-AIP/issues/20) | แผน 30 วันจากสิ่งที่ป้าเลือก พร้อมเตือนใน LINE | ป้าสมใจ | plan30 | – | P1 |
+| US-18 | [#21](https://github.com/narapat/DIPROM-AIP/issues/21) | บทบาทผู้ช่วย ให้ลูกหลานหรือเจ้าหน้าที่ดูและช่วยแก้ได้ | ป้าสมใจ | profile | – | P1 |
+| US-11 | [#14](https://github.com/narapat/DIPROM-AIP/issues/14) | ปักหมุดแปลงสมาชิกและผูกล็อตวัตถุดิบกับแปลง (EUDR) | กลุ่มยาง/กาแฟ | eudr | EUDR | P2 |
+| US-12 | [#15](https://github.com/narapat/DIPROM-AIP/issues/15) | ส่งข้อมูลแปลงให้ผู้ซื้อในรูปแบบที่ระบบ EU รับได้ | กลุ่มยาง/กาแฟ | eudr | EUDR | P2 |
+| US-19 | [#22](https://github.com/narapat/DIPROM-AIP/issues/22) | ตรวจคำโฆษณาและข้ออ้างสีเขียวก่อนโพสต์ (กันฟอกเขียว) | น้องมุก | content | ESG, AI มีที่มา | P2 |
+| US-20 | [#23](https://github.com/narapat/DIPROM-AIP/issues/23) | ไอเดียสินค้าใหม่จากของเหลือทิ้ง เชื่อมกับข้อมูลของเหลือ | ป้าสมใจ | ideas | ESG, คาร์บอน | P2 |
+
+ดูทั้งหมดและกรองตามป้ายได้ที่ [GitHub Issues: type:user-story](https://github.com/narapat/DIPROM-AIP/issues?q=is%3Aissue+label%3Atype%3Auser-story)
 
 ---
 

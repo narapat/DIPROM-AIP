@@ -169,6 +169,22 @@ ESG แบบบริษัทใหญ่ไม่เหมาะกับป�
 
 ---
 
+## Issues ที่เกี่ยวข้อง (Related User Stories)
+
+- [#8](https://github.com/narapat/DIPROM-AIP/issues/8) US-05 เห็นคาร์บอนต่อซองแบบประมาณการ ข้างต้นทุนต่อซอง (P0)
+- [#9](https://github.com/narapat/DIPROM-AIP/issues/9) US-06 เช็กลิสต์ ESG 12 ข้อ พร้อมหลักฐานที่ระบบเก็บให้ (P1)
+- [#11](https://github.com/narapat/DIPROM-AIP/issues/11) US-08 วิเคราะห์ธุรกิจ SWOT/PESTEL พร้อมสัญญาณที่มีหลักฐาน รวม ESG/EUDR/คาร์บอน (P1)
+- [#12](https://github.com/narapat/DIPROM-AIP/issues/12) US-09 สร้างแผนธุรกิจพร้อมยื่นทุน รวมหัวข้อความยั่งยืน (P0)
+- [#13](https://github.com/narapat/DIPROM-AIP/issues/13) US-10 รายการแหล่งทุนและสินเชื่อสีเขียวที่อาจเข้าเกณฑ์ ห้ามเดาดอกเบี้ย (P1)
+- [#14](https://github.com/narapat/DIPROM-AIP/issues/14) US-11 ปักหมุดแปลงสมาชิกและผูกล็อตวัตถุดิบกับแปลง (EUDR) (P2)
+- [#15](https://github.com/narapat/DIPROM-AIP/issues/15) US-12 ส่งข้อมูลแปลงให้ผู้ซื้อในรูปแบบที่ระบบ EU รับได้ (P2)
+- [#22](https://github.com/narapat/DIPROM-AIP/issues/22) US-19 ตรวจคำโฆษณาและข้ออ้างสีเขียวก่อนโพสต์ (กันฟอกเขียว) (P2)
+- [#23](https://github.com/narapat/DIPROM-AIP/issues/23) US-20 ไอเดียสินค้าใหม่จากของเหลือทิ้ง เชื่อมกับข้อมูลของเหลือ (P2)
+
+ตารางทั้งหมดอยู่ใน [mvp-modules-and-ux.md](mvp-modules-and-ux.md)
+
+---
+
 ## แหล่งอ้างอิง (Sources)
 
 ตรวจเมื่อ 2 ธ.ค. 2569 · [S1] และ [S2] เป็นแหล่งรอง เพราะเปิดหน้าข่าวของคณะมนตรียุโรปไม่ได้
