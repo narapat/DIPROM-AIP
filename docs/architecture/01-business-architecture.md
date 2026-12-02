@@ -19,7 +19,7 @@ _ฉบับร่างแรก 2 ธ.ค. 2569 · กลับไป [สา
 | **เจ้าของกลุ่ม (Owner)** | ป้าสมใจ ✅, คุณวิทย์, น้องมุก | จดบิล ดูต้นทุน ทำแผน ตัดสินใจเลือกคำแนะนำ | [#4](https://github.com/narapat/DIPROM-AIP/issues/4) |
 | **สมาชิกกลุ่ม (Member)** | สมาชิกวิสาหกิจชุมชน | ดูสรุปรายเดือนในกลุ่ม LINE · ส่งข้อมูลแปลง (EUDR) | [#10](https://github.com/narapat/DIPROM-AIP/issues/10), [#14](https://github.com/narapat/DIPROM-AIP/issues/14) |
 | **ผู้ช่วย (Helper)** | หลาน (เมย์), เหรัญญิก (ป้าบุญมี) | ดูและช่วยแก้ข้อมูลเมื่อเจ้าของอนุญาต · เหรัญญิกจดบิลอย่างเดียว เจ้าของยืนยัน ⚠️ | [#21](https://github.com/narapat/DIPROM-AIP/issues/21), [#34](https://github.com/narapat/DIPROM-AIP/issues/34) |
-| **วิทยากร (Trainer)** ⚠️ บทบาทใหม่ | วิทยากร/ที่ปรึกษาในห้องอบรม (อาจารย์ธนา) | สร้างรุ่นอบรมและ QR · ดูกระดานความคืบหน้า · ดูใบงานของกลุ่มที่ยินยอมและฝากคำแนะนำ ไม่แก้ข้อมูล (ข้อเสนอ รอ Pat ตัดสิน) | [#30](https://github.com/narapat/DIPROM-AIP/issues/30), [#31](https://github.com/narapat/DIPROM-AIP/issues/31), [#32](https://github.com/narapat/DIPROM-AIP/issues/32) |
+| **วิทยากร (Trainer)** ✅ อ่านอย่างเดียว | วิทยากร/ที่ปรึกษาในห้องอบรม (อาจารย์ธนา) | สร้างรุ่นอบรมและ QR · ดูกระดานความคืบหน้า · ดูใบงานและประวัติการเปลี่ยนแปลงของกลุ่มที่ยินยอม เพื่อวางแผนให้คำแนะนำ **ไม่แก้ข้อมูล** ผู้ประกอบการแก้เอง ✅ (Pat 2 ธ.ค. 2569) | [#30](https://github.com/narapat/DIPROM-AIP/issues/30), [#31](https://github.com/narapat/DIPROM-AIP/issues/31), [#32](https://github.com/narapat/DIPROM-AIP/issues/32) |
 | **เจ้าหน้าที่/ที่ปรึกษา (Advisor)** ✅ มีความเป็นไปได้ | ศูนย์ส่งเสริมอุตสาหกรรมภาค, ที่ปรึกษา DIPROM | **อ่านอย่างเดียว** ติดตามหลายกลุ่มหลังอบรม (เฉพาะกลุ่มที่ยินยอม) และส่งออกข้อมูลไปใช้ต่อ ไม่แก้ข้อมูลของกลุ่ม | [#24](https://github.com/narapat/DIPROM-AIP/issues/24), [#33](https://github.com/narapat/DIPROM-AIP/issues/33), [#35](https://github.com/narapat/DIPROM-AIP/issues/35) |
 | **ผู้ดูแลเนื้อหา (Content Curator)** | ทีมเรา หรือที่ปรึกษา ⚠️ | เพิ่ม ตรวจ และกำหนดวันหมดอายุแหล่งอ้างอิง | [#18](https://github.com/narapat/DIPROM-AIP/issues/18) |
 | **ผู้รับเอกสาร (External Recipient)** | ธนาคาร แหล่งทุน ผู้ซื้อ/ผู้ส่งออก | รับ PDF แผนธุรกิจ เอกสารความยั่งยืน หรือไฟล์ข้อมูลแปลง (ไม่ได้ล็อกอินระบบ) · ตรวจเอกสารผ่าน QR | [#12](https://github.com/narapat/DIPROM-AIP/issues/12), [#15](https://github.com/narapat/DIPROM-AIP/issues/15), [#36](https://github.com/narapat/DIPROM-AIP/issues/36), [#37](https://github.com/narapat/DIPROM-AIP/issues/37) |
@@ -43,7 +43,8 @@ flowchart TB
     SYS -- "สรุปรายเดือน" --> MEMBER
     HELPER -- "ช่วยแก้เมื่อได้รับสิทธิ์" --> SYS
     SYS -- "ดูผล + ส่งออกข้อมูล" --> ADVISOR
-    TRAINER -- "สร้างรุ่น QR ฝากคำแนะนำ" --> SYS
+    TRAINER -- "สร้างรุ่น QR" --> SYS
+    SYS -- "ดูความคืบหน้า (อ่านอย่างเดียว)" --> TRAINER
     CURATOR -- "แหล่งอ้างอิง" --> SYS
     SYS -- "PDF แผนธุรกิจ / GeoJSON" --> EXT
 ```

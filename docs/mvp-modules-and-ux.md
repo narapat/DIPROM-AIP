@@ -155,7 +155,7 @@ _ฉบับร่างแรก 2 ธ.ค. 2569 · ต่อยอดจา�
 | US-21 | [#24](https://github.com/narapat/DIPROM-AIP/issues/24) | เจ้าหน้าที่ DIPROM ดาวน์โหลดรายงานผลงานจากการอบรมเป็น PDF เพื่อส่งเสริมได้ถูกเรื่อง (นับครบ 15 ใบงาน) | เจ้าหน้าที่ DIPROM | reporting | AI มีที่มา | P1 |
 | US-27 | [#30](https://github.com/narapat/DIPROM-AIP/issues/30) | วิทยากรสร้างรุ่นอบรม และได้ QR ให้แต่ละกลุ่มสแกนเข้าระบบด้วย LINE | วิทยากร | cohort | – | P1 |
 | US-28 | [#31](https://github.com/narapat/DIPROM-AIP/issues/31) | กระดานความคืบหน้าทั้งห้อง แยกตามใบงานและข้อ ระหว่างอบรม | วิทยากร | cohort, worksheet | – | P1 |
-| US-29 | [#32](https://github.com/narapat/DIPROM-AIP/issues/32) | วิทยากรเปิดดูใบงานของกลุ่มและฝากคำแนะนำ โดยไม่แก้ข้อมูลแทน | วิทยากร | cohort, worksheet | AI มีที่มา | P1 |
+| US-29 | [#32](https://github.com/narapat/DIPROM-AIP/issues/32) | วิทยากรดูใบงานและการเปลี่ยนแปลงของกลุ่มแบบอ่านอย่างเดียว ผู้ประกอบการแก้เอง | วิทยากร | cohort, worksheet | AI มีที่มา | P1 |
 | US-30 | [#33](https://github.com/narapat/DIPROM-AIP/issues/33) | เจ้าหน้าที่ดูรายการกลุ่มทั้งรุ่น กรองกลุ่มที่ติดขัด และส่งออกตัวเลขรวม | เจ้าหน้าที่ DIPROM | reporting | – | P1 |
 | US-31 | [#34](https://github.com/narapat/DIPROM-AIP/issues/34) | เหรัญญิกถ่ายบิลเข้าบัญชีกลุ่ม แล้วประธานกดยืนยัน | ผู้ช่วย | records, profile | – | P1 |
 | US-32 | [#35](https://github.com/narapat/DIPROM-AIP/issues/35) | ป้าให้หรือถอนความยินยอม และส่งออกหรือลบข้อมูลกลุ่มได้เอง | ป้าสมใจ | profile | – | P1 |

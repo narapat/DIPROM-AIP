@@ -86,7 +86,7 @@ erDiagram
     MEMBERSHIP {
         uuid tenant_id FK
         uuid user_id FK
-        text role "owner | member | helper | advisor | trainer ⚠️"
+        text role "owner | member | helper | advisor | trainer (อ่านอย่างเดียว, AD11)"
         timestamptz expires_at "สิทธิ์ผู้ช่วยหมดอายุได้"
     }
     ORGANIZATION {
