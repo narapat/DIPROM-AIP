@@ -1,32 +1,36 @@
-# Workshop-to-feature mapping
+# การจับคู่เนื้อหาการอบรมกับฟีเจอร์ของระบบ (Workshop-to-Feature Mapping)
 
-_First pass, 2 Dec 2026. Based on the 3 agenda scans in `source-material/agenda-scans/`._
+_ฉบับร่างแรก 2 ธ.ค. 2569 จัดทำจากภาพสแกนกำหนดการ 3 หน้าใน `source-material/agenda-scans/`_
 
-## Source
+## แหล่งข้อมูล (Source)
 
-The agenda covers a 3-day DIPROM workshop, "พัฒนาผู้ประกอบการเกษตรอุตสาหกรรม" (under โครงการยกระดับสินค้าเกษตรสู่เกษตรอุตสาหกรรม, FY2570), run 2–4 Dec 2569 (2026) in Lopburi by DIPROM Industrial Promotion Center Region 3. Participants work in three breakout groups on 10 hands-on exercises using ChatGPT, Claude or Gemini. The agenda names topics only; no slides, worksheets or templates were included.
+กำหนดการเป็นของการอบรม 3 วันของ DIPROM หลักสูตร "พัฒนาผู้ประกอบการเกษตรอุตสาหกรรม" ภายใต้โครงการยกระดับสินค้าเกษตรสู่เกษตรอุตสาหกรรม ปีงบประมาณ 2570 จัดวันที่ 2–4 ธ.ค. 2569 ที่จังหวัดลพบุรี โดยศูนย์ส่งเสริมอุตสาหกรรมภาคที่ 3 (Industrial Promotion Center Region 3)
 
-## Workshop steps mapped to possible features
+ผู้เข้าอบรมแบ่งเป็น 3 กลุ่มย่อย (Breakout Group) ทำแบบฝึกหัดลงมือปฏิบัติ (Hands-on Exercise) 10 ข้อ โดยใช้เครื่องมือ AI เช่น ChatGPT, Claude หรือ Gemini
 
-| # | Stage | Workshop content | Candidate feature |
+ข้อจำกัด: กำหนดการระบุเพียงหัวข้อ ยังไม่มีสไลด์ (Slide) ใบงาน (Worksheet) หรือแบบฟอร์ม (Template) ประกอบ
+
+## การจับคู่ขั้นตอนการอบรมกับฟีเจอร์ที่เป็นไปได้
+
+| ลำดับ | ขั้นตอน (Stage) | เนื้อหาในการอบรม | ฟีเจอร์ที่เสนอ (Candidate Feature) |
 |---|---|---|---|
-| 1 | Diagnose | SWOT + PESTEL and risk check, including climate and ESG/carbon (Ex 1) | Guided business health check |
-| 2 | Find opportunities | New products from agri-waste, Future Food and Functional Food (Ex 2) | Idea generator built on the user's raw materials |
-| 3 | Operations | Workflow automation for stock, orders and supply chain (Ex 3) | Simple inventory and order tracker with alerts |
-| 4 | Contract manufacturing | Compare OEM/ODM quotes; check contracts against GMP, HACCP and อย. (Ex 4) | Quote comparison tool with contract risk scan |
-| 5 | Market and customers | Personas and channel plan for TikTok Shop, live selling, affiliates (Ex 5); consumer survey summaries to adjust recipes (Ex 8) | Persona builder plus survey analyzer |
-| 6 | Brand and content | Brand story on local identity, slogans, PR (Ex 6); product mockups and short videos (Ex 7); phone photo and clip scripts | Thai content studio |
-| 7 | Pricing | Cost, margin and promo bundles; chat auto-replies (evening session) | Cost and price calculator; LINE reply bot |
-| 8 | Finance and funding | Business plan and loan/fund pitch incl. soft loans and green finance (Ex 9); cash-flow projection (Ex 10); bill scanning; plain-language P&L, balance sheet, VAT and tax | Funding-ready pack generator with cash-flow planner |
+| 1 | วิเคราะห์ธุรกิจ (Diagnose) | วิเคราะห์ SWOT และ PESTEL พร้อมประเมินความเสี่ยง รวมถึงด้านสภาพภูมิอากาศ (Climate) และ ESG/คาร์บอน (Carbon) (แบบฝึกหัดที่ 1) | แบบประเมินสุขภาพธุรกิจแบบมีขั้นตอนนำทาง (Guided Business Health Check) |
+| 2 | ค้นหาโอกาส (Find Opportunities) | สร้างสินค้าใหม่จากของเหลือทิ้งทางการเกษตร (Agri-waste) อาหารแห่งอนาคต (Future Food) และอาหารฟังก์ชัน (Functional Food) (แบบฝึกหัดที่ 2) | ตัวช่วยคิดไอเดียสินค้าจากวัตถุดิบที่ผู้ใช้มีอยู่ (Idea Generator) |
+| 3 | การดำเนินงาน (Operations) | ระบบงานอัตโนมัติ (Workflow Automation) สำหรับสต็อกสินค้า คำสั่งซื้อ และห่วงโซ่อุปทาน (Supply Chain) (แบบฝึกหัดที่ 3) | ระบบติดตามสต็อกและคำสั่งซื้ออย่างง่าย พร้อมการแจ้งเตือน (Inventory & Order Tracker with Alerts) |
+| 4 | การจ้างผลิต (Contract Manufacturing) | เปรียบเทียบใบเสนอราคา OEM/ODM และตรวจสัญญาตามมาตรฐาน GMP, HACCP และ อย. (แบบฝึกหัดที่ 4) | เครื่องมือเปรียบเทียบใบเสนอราคา พร้อมตรวจความเสี่ยงในสัญญา (Quote Comparison & Contract Risk Scan) |
+| 5 | ตลาดและลูกค้า (Market & Customers) | สร้างภาพลูกค้าเป้าหมาย (Persona) และวางแผนช่องทางขาย เช่น TikTok Shop ไลฟ์ขายของ (Live Selling) และนายหน้าขายสินค้า (Affiliate) (แบบฝึกหัดที่ 5) และสรุปผลสำรวจผู้บริโภค (Consumer Survey) เพื่อปรับสูตรหรือรูปแบบสินค้า (แบบฝึกหัดที่ 8) | ตัวช่วยสร้าง Persona และเครื่องมือวิเคราะห์ผลสำรวจ (Persona Builder & Survey Analyzer) |
+| 6 | แบรนด์และคอนเทนต์ (Brand & Content) | สร้างเรื่องราวแบรนด์ (Brand Story) จากอัตลักษณ์ท้องถิ่น สโลแกน (Slogan) และการประชาสัมพันธ์ (PR) (แบบฝึกหัดที่ 6) ภาพจำลองสินค้า (Mockup) และวิดีโอสั้น (Short Video) (แบบฝึกหัดที่ 7) รวมถึงสคริปต์ถ่ายภาพและคลิปด้วยมือถือ | สตูดิโอสร้างคอนเทนต์ภาษาไทย (Thai Content Studio) |
+| 7 | การตั้งราคา (Pricing) | คำนวณต้นทุน (Cost) กำไรส่วนต่าง (Margin) และจัดชุดโปรโมชัน (Promo Bundle) รวมถึงระบบตอบแชตอัตโนมัติ (Chat Auto-reply) (ช่วงภาคค่ำ) | เครื่องคำนวณต้นทุนและราคาขาย (Cost & Price Calculator) และบอตตอบแชต LINE (LINE Reply Bot) |
+| 8 | การเงินและแหล่งทุน (Finance & Funding) | จัดทำแผนธุรกิจ (Business Plan) และข้อเสนอขอสินเชื่อหรือทุน รวมถึงสินเชื่อดอกเบี้ยต่ำ (Soft Loan) และการเงินสีเขียว (Green Finance) (แบบฝึกหัดที่ 9) ประมาณการกระแสเงินสด (Cash-flow Projection) (แบบฝึกหัดที่ 10) สแกนบิล (Bill Scanning) และการอ่านงบกำไรขาดทุน (P&L) งบดุล (Balance Sheet) ภาษีมูลค่าเพิ่ม (VAT) และภาษีเงินได้ แบบเข้าใจง่าย | ตัวสร้างชุดเอกสารพร้อมยื่นขอทุน พร้อมเครื่องมือวางแผนกระแสเงินสด (Funding-ready Pack Generator & Cash-flow Planner) |
 
-## Product flow
+## ลำดับการใช้งานของระบบ (Product Flow)
 
-**Profile → Diagnose → Product/Market → Marketing → Operations → Finance/Funding**
+**ข้อมูลธุรกิจ (Profile) → วิเคราะห์ธุรกิจ (Diagnose) → สินค้าและตลาด (Product/Market) → การตลาด (Marketing) → การดำเนินงาน (Operations) → การเงินและแหล่งทุน (Finance/Funding)**
 
-Each stage builds on the data from the one before, so a user ends up with a business plan they can submit for a loan.
+แต่ละขั้นตอนต่อยอดจากข้อมูลของขั้นก่อนหน้า ผลลัพธ์สุดท้ายคือผู้ใช้ได้แผนธุรกิจที่พร้อมนำไปยื่นขอสินเชื่อ
 
-## Recommended next work
+## งานที่แนะนำในลำดับถัดไป (Recommended Next Work)
 
-1. **Get the real course materials** (slides, worksheets, any DIPROM templates). The agenda only names topics; the actual forms will define the data model.
-2. **Draft personas and a feature spec:** a farmer group or วิสาหกิจชุมชน versus a small processor, with a mobile-first, LINE-first, Thai-language MVP. Start with stages 1, 7 and 8, since a funding pack is a strong, concrete outcome for users.
-3. **Run a quick competitor and fit scan** of Thai SME and agri apps and DIPROM or SME D Bank programs, to see where a workshop-aligned SaaS would stand out.
+1. **รวบรวมเอกสารการอบรมจริง** เช่น สไลด์ ใบงาน และแบบฟอร์มของ DIPROM เนื่องจากกำหนดการระบุเพียงหัวข้อ แบบฟอร์มจริงจะเป็นตัวกำหนดโครงสร้างข้อมูล (Data Model)
+2. **ร่างกลุ่มผู้ใช้ (Persona) และข้อกำหนดฟีเจอร์ (Feature Spec)** เช่น กลุ่มเกษตรกรหรือวิสาหกิจชุมชน เปรียบเทียบกับผู้ประกอบการแปรรูปรายย่อย โดยออกแบบผลิตภัณฑ์ขั้นต้น (MVP) ให้เน้นมือถือ (Mobile-first) ใช้งานผ่าน LINE (LINE-first) และใช้ภาษาไทย แนะนำให้เริ่มจากขั้นตอนที่ 1, 7 และ 8 เพราะชุดเอกสารขอทุนเป็นผลลัพธ์ที่จับต้องได้ชัดเจนสำหรับผู้ใช้
+3. **สำรวจคู่แข่งและความเหมาะสมของตลาด (Competitor & Fit Scan)** ของแอปสำหรับ SME และเกษตรกรในไทย รวมถึงโครงการของ DIPROM และ SME D Bank เพื่อหาจุดที่ SaaS ซึ่งสอดคล้องกับการอบรมจะโดดเด่นกว่า
