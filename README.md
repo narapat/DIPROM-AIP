@@ -22,7 +22,11 @@ DIPROM-AIP คือโครงการคิดค้น วิเครา�
 | ที่อยู่ไฟล์ (Path) | เนื้อหา |
 |---|---|
 | `source-material/agenda-scans/` | ภาพสแกนกำหนดการอบรม 3 วัน หลักสูตร "พัฒนาผู้ประกอบการเกษตรอุตสาหกรรม" (2–4 ธ.ค. 2569 จ.ลพบุรี) |
-| `source-material/DIPROM-AI-AgriIndustry.pdf` | เอกสารประกอบการอบรม การใช้ปัญญาประดิษฐ์ (AI) สำหรับเกษตรอุตสาหกรรม (Agro-Industry) ของ DIPROM |
+| `source-material/DIPROM-AI-AgriIndustry.pdf` | ใบงาน (Worksheet) 30 หน้าของการอบรม 15 แผ่น หน้าหน้าเป็นแบบฟอร์ม หน้าหลังตอบทีละข้อ พร้อมกล่องข้อความถาม AI |
 | `docs/workshop-feature-mapping.md` | ตารางจับคู่แบบฝึกหัดในการอบรมกับฟีเจอร์ (Feature) ของ SaaS |
 | `docs/government-platform-scan.md` | สำรวจซอฟต์แวร์และแพลตฟอร์มภาครัฐสำหรับ SME และเกษตรกร พร้อมช่องว่างและจุดยืนของ SaaS |
 | `docs/personas.md` | กลุ่มผู้ใช้เป้าหมาย (Persona) 3 กลุ่ม: วิสาหกิจชุมชน ผู้ประกอบการแปรรูปรายย่อย และทายาทเกษตรรุ่นใหม่ |
+| `docs/mvp-modules-and-ux.md` | โมดูลของ MVP, ประสบการณ์ใช้งานสำหรับป้าสมใจ และตาราง User Story (JTBD) ที่ลิงก์ไปยัง GitHub Issues |
+| `docs/ai-suggestion-guardrails.md` | การกำกับ AI Suggestion ให้ทุกคำแนะนำมีแหล่งที่มาจริง (Grounded AI) |
+| `docs/sustainability-esg-eudr-carbon.md` | การออกแบบ ESG, EUDR และคาร์บอนฟุตพริ้นต์ พร้อมแหล่งอ้างอิง |
+| `.github/ISSUE_TEMPLATE/user-story.yml` | แบบฟอร์ม Issue สำหรับ User Story (JTBD) |
