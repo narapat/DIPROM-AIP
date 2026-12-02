@@ -131,17 +131,18 @@ flowchart TB
 | โมดูล | ตารางหลัก (ดู [02](02-data-architecture.md)) | Issue |
 |---|---|---|
 | identity | tenant, app_user, membership, consent, subscription, access_log | [#4](https://github.com/narapat/DIPROM-AIP/issues/4), [#21](https://github.com/narapat/DIPROM-AIP/issues/21) |
-| records | record, record_item, attachment, extraction_field | [#5](https://github.com/narapat/DIPROM-AIP/issues/5), [#6](https://github.com/narapat/DIPROM-AIP/issues/6) |
-| calc-engine | cost_snapshot, carbon_result, emission_factor | [#7](https://github.com/narapat/DIPROM-AIP/issues/7), [#8](https://github.com/narapat/DIPROM-AIP/issues/8) |
+| records | record, record_item, attachment, extraction_field, counterparty, stock_item, stock_count, receivable | [#5](https://github.com/narapat/DIPROM-AIP/issues/5), [#6](https://github.com/narapat/DIPROM-AIP/issues/6), [#26](https://github.com/narapat/DIPROM-AIP/issues/26) |
+| calc-engine | cost_snapshot, carbon_result, emission_factor, supplier_quote, sales_channel, promo_bundle, scenario | [#7](https://github.com/narapat/DIPROM-AIP/issues/7), [#8](https://github.com/narapat/DIPROM-AIP/issues/8), [#25](https://github.com/narapat/DIPROM-AIP/issues/25) |
 | carbon-esg | esg_criterion, esg_evidence | [#8](https://github.com/narapat/DIPROM-AIP/issues/8), [#9](https://github.com/narapat/DIPROM-AIP/issues/9) |
-| finance | (อ่าน record_item ผ่าน calc-engine) | [#10](https://github.com/narapat/DIPROM-AIP/issues/10) |
-| diagnose | swot_entry ⚠️ (ยังไม่ได้ออกแบบละเอียด) | [#11](https://github.com/narapat/DIPROM-AIP/issues/11) |
+| finance | liability, finance_setting, tax_check (+ อ่าน record_item, receivable ผ่าน calc-engine) | [#10](https://github.com/narapat/DIPROM-AIP/issues/10), [#26](https://github.com/narapat/DIPROM-AIP/issues/26), [#28](https://github.com/narapat/DIPROM-AIP/issues/28) |
+| diagnose | worksheet_submission (ฝึก 1) + decision ⚠️ (ยังไม่ได้ออกแบบละเอียด) | [#11](https://github.com/narapat/DIPROM-AIP/issues/11) |
 | funding | business_plan, plan_section, funding_program, export_file | [#12](https://github.com/narapat/DIPROM-AIP/issues/12), [#13](https://github.com/narapat/DIPROM-AIP/issues/13) |
 | eudr | plot, raw_lot, lot_source | [#14](https://github.com/narapat/DIPROM-AIP/issues/14), [#15](https://github.com/narapat/DIPROM-AIP/issues/15) |
-| plan30 | action_plan, action_task | [#20](https://github.com/narapat/DIPROM-AIP/issues/20) |
+| plan30 | action_plan, action_task, decision_criterion | [#20](https://github.com/narapat/DIPROM-AIP/issues/20) |
+| worksheet | worksheet_template, worksheet_submission, survey_tally (นำเข้าใบงานจากรูปถ่าย/ไฟล์ ทั้ง 15 แผ่น) | [#29](https://github.com/narapat/DIPROM-AIP/issues/29), [#27](https://github.com/narapat/DIPROM-AIP/issues/27) |
 | ชั้น AI | source*, suggestion, citation, decision, ai_audit_log | [#16](https://github.com/narapat/DIPROM-AIP/issues/16)–[#19](https://github.com/narapat/DIPROM-AIP/issues/19) |
 | reporting | มุมมอง advisor_tenant_summary, program_aggregate (อ่านอย่างเดียว) + สร้าง PDF รายงานผลงานผ่านโมดูล document | [#24](https://github.com/narapat/DIPROM-AIP/issues/24) |
-| content (ระยะ 2) | – | [#22](https://github.com/narapat/DIPROM-AIP/issues/22), [#23](https://github.com/narapat/DIPROM-AIP/issues/23) |
+| content | worksheet_submission (ฝึก 6, 7, ภาคค่ำ 2) · ตัวตรวจคำต้องห้าม (P1) · ไอเดียจากของเหลือ (ระยะ 2) | [#22](https://github.com/narapat/DIPROM-AIP/issues/22), [#23](https://github.com/narapat/DIPROM-AIP/issues/23) |
 
 ---
 
