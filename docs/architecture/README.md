@@ -1,6 +1,6 @@
 # เอกสารสถาปัตยกรรมองค์กรตามแนวทาง TOGAF (Enterprise Architecture)
 
-_ฉบับร่างแรก 2 ธ.ค. 2569 · ต่อยอดจาก [personas.md](../personas.md), [mvp-modules-and-ux.md](../mvp-modules-and-ux.md), [ai-suggestion-guardrails.md](../ai-suggestion-guardrails.md) [sustainability-esg-eudr-carbon.md](../sustainability-esg-eudr-carbon.md) และ [workshop-feature-mapping.md](../workshop-feature-mapping.md) · ปรับตามใบงานจริง 2 ธ.ค. 2569 · สำเนา [Google Doc](https://docs.google.com/document/d/15A4_dk1Q3Hm1ZFUrDmYvLtPRBey3RoyCikGFRoXT6pQ/edit) (GitHub เป็นต้นฉบับ)_
+_ฉบับร่างแรก 2 ธ.ค. 2569 · ต่อยอดจาก [personas.md](../personas.md), [mvp-modules-and-ux.md](../mvp-modules-and-ux.md), [ai-suggestion-guardrails.md](../ai-suggestion-guardrails.md) [sustainability-esg-eudr-carbon.md](../sustainability-esg-eudr-carbon.md) และ [workshop-feature-mapping.md](../workshop-feature-mapping.md) · ปรับตามใบงานจริง 2 ธ.ค. 2569 · สำเนา [Google Doc v3](https://docs.google.com/document/d/1Z8XMMytRavBzOQ_xPZQlhypjeBtH0fqBt2mIwksqx1w/edit) (GitHub เป็นต้นฉบับ)_
 
 ## สรุปสั้น (TL;DR)
 
