@@ -8,7 +8,7 @@ _ฉบับร่างแรก 2 ธ.ค. 2569 · กลับไป [สา
 
 - ระบบสร้างคุณค่าผ่าน **สายธารคุณค่าหลัก 1 สาย:** "จากห้องอบรม สู่แผนขอทุนที่ยื่นได้" ซึ่งเดินตามลำดับใบงาน DIPROM
 - แบ่งความสามารถทางธุรกิจ (Business Capability) เป็น **6 กลุ่ม** ที่ผูกกับโมดูล M0–M9 และ User Story #4–#29
-- ผู้มีบทบาทในระบบมี **7 บทบาท** ป้าสมใจเป็นศูนย์กลาง ส่วนผู้ช่วย เจ้าหน้าที่ และผู้ดูแลเนื้อหาเป็นบทบาทเสริม
+- ผู้มีบทบาทในระบบมี **8 บทบาท** ป้าสมใจเป็นศูนย์กลาง ส่วนผู้ช่วย วิทยากร เจ้าหน้าที่ และผู้ดูแลเนื้อหาเป็นบทบาทเสริม (persona ของแต่ละบทบาทอยู่ใน [personas.md](../personas.md))
 
 ---
 
@@ -18,10 +18,11 @@ _ฉบับร่างแรก 2 ธ.ค. 2569 · กลับไป [สา
 |---|---|---|---|
 | **เจ้าของกลุ่ม (Owner)** | ป้าสมใจ ✅, คุณวิทย์, น้องมุก | จดบิล ดูต้นทุน ทำแผน ตัดสินใจเลือกคำแนะนำ | [#4](https://github.com/narapat/DIPROM-AIP/issues/4) |
 | **สมาชิกกลุ่ม (Member)** | สมาชิกวิสาหกิจชุมชน | ดูสรุปรายเดือนในกลุ่ม LINE · ส่งข้อมูลแปลง (EUDR) | [#10](https://github.com/narapat/DIPROM-AIP/issues/10), [#14](https://github.com/narapat/DIPROM-AIP/issues/14) |
-| **ผู้ช่วย (Helper)** | ลูกหลาน | ดูและช่วยแก้ข้อมูลเมื่อเจ้าของอนุญาต | [#21](https://github.com/narapat/DIPROM-AIP/issues/21) |
-| **เจ้าหน้าที่/ที่ปรึกษา (Advisor)** ✅ มีความเป็นไปได้ | ศูนย์ส่งเสริมอุตสาหกรรมภาค, ที่ปรึกษา DIPROM | **อ่านอย่างเดียว** ติดตามหลายกลุ่มหลังอบรม (เฉพาะกลุ่มที่ยินยอม) และส่งออกข้อมูลไปใช้ต่อ ไม่แก้ข้อมูลของกลุ่ม | [#24](https://github.com/narapat/DIPROM-AIP/issues/24) |
+| **ผู้ช่วย (Helper)** | หลาน (เมย์), เหรัญญิก (ป้าบุญมี) | ดูและช่วยแก้ข้อมูลเมื่อเจ้าของอนุญาต · เหรัญญิกจดบิลอย่างเดียว เจ้าของยืนยัน ⚠️ | [#21](https://github.com/narapat/DIPROM-AIP/issues/21), [#34](https://github.com/narapat/DIPROM-AIP/issues/34) |
+| **วิทยากร (Trainer)** ⚠️ บทบาทใหม่ | วิทยากร/ที่ปรึกษาในห้องอบรม (อาจารย์ธนา) | สร้างรุ่นอบรมและ QR · ดูกระดานความคืบหน้า · ดูใบงานของกลุ่มที่ยินยอมและฝากคำแนะนำ ไม่แก้ข้อมูล (ข้อเสนอ รอ Pat ตัดสิน) | [#30](https://github.com/narapat/DIPROM-AIP/issues/30), [#31](https://github.com/narapat/DIPROM-AIP/issues/31), [#32](https://github.com/narapat/DIPROM-AIP/issues/32) |
+| **เจ้าหน้าที่/ที่ปรึกษา (Advisor)** ✅ มีความเป็นไปได้ | ศูนย์ส่งเสริมอุตสาหกรรมภาค, ที่ปรึกษา DIPROM | **อ่านอย่างเดียว** ติดตามหลายกลุ่มหลังอบรม (เฉพาะกลุ่มที่ยินยอม) และส่งออกข้อมูลไปใช้ต่อ ไม่แก้ข้อมูลของกลุ่ม | [#24](https://github.com/narapat/DIPROM-AIP/issues/24), [#33](https://github.com/narapat/DIPROM-AIP/issues/33), [#35](https://github.com/narapat/DIPROM-AIP/issues/35) |
 | **ผู้ดูแลเนื้อหา (Content Curator)** | ทีมเรา หรือที่ปรึกษา ⚠️ | เพิ่ม ตรวจ และกำหนดวันหมดอายุแหล่งอ้างอิง | [#18](https://github.com/narapat/DIPROM-AIP/issues/18) |
-| **ผู้รับเอกสาร (External Recipient)** | ธนาคาร แหล่งทุน ผู้ซื้อ/ผู้ส่งออก | รับ PDF แผนธุรกิจ หรือไฟล์ข้อมูลแปลง (ไม่ได้ล็อกอินระบบ) | [#12](https://github.com/narapat/DIPROM-AIP/issues/12), [#15](https://github.com/narapat/DIPROM-AIP/issues/15) |
+| **ผู้รับเอกสาร (External Recipient)** | ธนาคาร แหล่งทุน ผู้ซื้อ/ผู้ส่งออก | รับ PDF แผนธุรกิจ เอกสารความยั่งยืน หรือไฟล์ข้อมูลแปลง (ไม่ได้ล็อกอินระบบ) · ตรวจเอกสารผ่าน QR | [#12](https://github.com/narapat/DIPROM-AIP/issues/12), [#15](https://github.com/narapat/DIPROM-AIP/issues/15), [#36](https://github.com/narapat/DIPROM-AIP/issues/36), [#37](https://github.com/narapat/DIPROM-AIP/issues/37) |
 | **ผู้ดูแลระบบ (Platform Admin)** | ทีมพัฒนา | ดูแลผู้เช่า ตรวจคุณภาพ AI ดูบันทึกตรวจสอบ | [#19](https://github.com/narapat/DIPROM-AIP/issues/19) |
 
 ```mermaid
@@ -32,6 +33,7 @@ flowchart TB
         HELPER["ผู้ช่วย<br/>ลูกหลาน"]
     end
     ADVISOR["เจ้าหน้าที่/ที่ปรึกษา DIPROM<br/>อ่านอย่างเดียว"]
+    TRAINER["วิทยากร<br/>ระดับรุ่นอบรม ⚠️"]
     CURATOR["ผู้ดูแลเนื้อหา"]
     EXT["ธนาคาร / แหล่งทุน / ผู้ซื้อ"]
     SYS(("DIPROM-AIP<br/>SaaS"))
@@ -41,6 +43,7 @@ flowchart TB
     SYS -- "สรุปรายเดือน" --> MEMBER
     HELPER -- "ช่วยแก้เมื่อได้รับสิทธิ์" --> SYS
     SYS -- "ดูผล + ส่งออกข้อมูล" --> ADVISOR
+    TRAINER -- "สร้างรุ่น QR ฝากคำแนะนำ" --> SYS
     CURATOR -- "แหล่งอ้างอิง" --> SYS
     SYS -- "PDF แผนธุรกิจ / GeoJSON" --> EXT
 ```
