@@ -1,0 +1,60 @@
+name: User Story (JTBD)
+description: งานที่ผู้ใช้ต้องการให้สำเร็จ (Job-to-be-Done) สำหรับจัดลำดับและติดตาม
+title: "[US-xx] "
+labels: ["type:user-story"]
+body:
+  - type: dropdown
+    id: persona
+    attributes:
+      label: ผู้ใช้ (Persona)
+      options:
+        - ป้าสมใจ (วิสาหกิจชุมชน)
+        - คุณวิทย์ (แปรรูปรายย่อย/OEM)
+        - น้องมุก (ทายาทเกษตรรุ่นใหม่)
+        - กลุ่มยาง/ปาล์ม/กาแฟ (EUDR)
+        - ผู้ดูแลเนื้อหา (Content Admin)
+        - ทีมพัฒนา (Dev Team)
+    validations:
+      required: true
+  - type: textarea
+    id: jtbd
+    attributes:
+      label: User Story (JTBD)
+      description: เมื่อ ... ฉันอยากได้ ... เพื่อ ...
+      value: |
+        **เมื่อ** 
+        **ฉันอยากได้** 
+        **เพื่อ** 
+    validations:
+      required: true
+  - type: textarea
+    id: ac
+    attributes:
+      label: เกณฑ์การยอมรับ (Acceptance Criteria)
+      value: |
+        - [ ] 
+    validations:
+      required: true
+  - type: textarea
+    id: ai
+    attributes:
+      label: AI Suggestion ในเรื่องนี้ (ต้องมีที่มาทุกครั้ง)
+      description: AI แนะนำอะไร ใช้ที่มาอะไร ห้ามทำอะไร (ดู docs/ai-suggestion-guardrails.md)
+  - type: checkboxes
+    id: themes
+    attributes:
+      label: ความยั่งยืน (Sustainability)
+      options:
+        - label: ESG
+        - label: คาร์บอนฟุตพริ้นต์ (Carbon Footprint)
+        - label: EUDR
+  - type: dropdown
+    id: priority
+    attributes:
+      label: ความสำคัญ (Priority)
+      options: ["P0 ต้องมีใน MVP", "P1 ควรมีใน MVP ถ้าทัน", "P2 ระยะถัดไป"]
+  - type: input
+    id: doc
+    attributes:
+      label: เอกสารอ้างอิง (Design Doc)
+      placeholder: docs/...
