@@ -9,6 +9,7 @@ _ฉบับร่างแรก 2 ธ.ค. 2569 · กลับไป [สา
 - ใช้ **PostgreSQL ตัวเดียว** เก็บทั้งข้อมูลธุรกรรม คลังแหล่งอ้างอิง (พร้อมเวกเตอร์ผ่าน pgvector) และบันทึกตรวจสอบ ⚠️ ส่วนรูปบิลและไฟล์ PDF เก็บในที่เก็บวัตถุ (Object Storage) แล้วเก็บแค่ลิงก์และค่าแฮชในฐานข้อมูล
 - ข้อมูลแบ่งเป็น **6 โดเมน** ตามความสามารถทางธุรกิจใน [01](01-business-architecture.md) โดยมี **รายการบันทึก (`record_item`) เป็นแกน** ทุกตัวเลขต้นทุน คาร์บอน และ ESG คำนวณจากตารางนี้ ✅ (หลัก AP2)
 - แยกผู้เช่าด้วย **คอลัมน์ `tenant_id` + Row-Level Security (RLS)** ⚠️ และแยก "ข้อมูลกลาง" (คลังแหล่งอ้างอิง ค่าการปล่อยก๊าซ) ที่ทุกผู้เช่าอ่านร่วมกันได้ แต่แก้ได้เฉพาะผู้ดูแลเนื้อหา
+- **ข้อมูลตามใบงาน** (คู่ค้า สต็อก ลูกหนี้ ช่องทางขาย ชุดโปรโมชัน หนี้สิน เกณฑ์ตัดสินใจ และการส่งใบงานแต่ละแผ่น) อยู่ในหัวข้อ 2.6 ✅ เพิ่มหลังตรวจใบงานจริง
 - ทุกค่าที่อ้างอิงภายนอก (เช่น Emission Factor) **เก็บแบบมีฉบับ (Versioned)** ผลคำนวณจึงย้อนได้ว่าใช้ฉบับไหน ✅ (กฎ G4)
 
 ---
@@ -202,6 +203,7 @@ erDiagram
         uuid tenant_id FK
         text name "ฟักทองอบกรอบ 50 กรัม"
         numeric selling_price
+        numeric floor_price "ขายต่ำสุด ผู้ใช้ตั้งเอง (ฝึก 3)"
         boolean eudr_commodity "มียาง ปาล์ม กาแฟ ไม้ โกโก้"
         text packaging_type
     }
@@ -342,7 +344,7 @@ erDiagram
 
 ### 2.5 AI ที่อ้างที่มา และคลังแหล่งอ้างอิง (Grounded AI & Source Registry)
 
-โครงนี้ทำให้กฎ G1–G9 ใน [ai-suggestion-guardrails.md](../ai-suggestion-guardrails.md) บังคับใช้ได้ด้วยข้อมูล ✅
+โครงนี้ทำให้กฎ G1–G11 ใน [ai-suggestion-guardrails.md](../ai-suggestion-guardrails.md) บังคับใช้ได้ด้วยข้อมูล ✅
 
 ```mermaid
 erDiagram
@@ -421,6 +423,166 @@ erDiagram
     }
 ```
 
+### 2.6 ข้อมูลตามใบงาน: คู่ค้า สต็อก ลูกหนี้ ช่องทาง และใบงาน (Worksheet Data)
+
+_เพิ่ม 2 ธ.ค. 2569 จากการตรวจใบงานจริง 15 แผ่น ✅ ดู [workshop-feature-mapping.md](../workshop-feature-mapping.md)_
+
+ใบงานใช้ข้อมูลหลายอย่างที่ ERD เดิมยังไม่มี เช่น กติกาสต็อก (ฝึก 3) ลูกค้าเครดิต (ฝึก 3, 10, 11) ข้อเสนอผู้ขาย (ฝึก 4) ช่องทางขายที่มีค่าธรรมเนียมและวันได้เงิน (ฝึก 5, ภาคค่ำ, ช่วง 11) ชุดโปรโมชัน หนี้สิน (ฝึก 11) เกณฑ์ตัดสินใจ (ฝึก 8, ช่วง 15) และการลอง "ถ้า..." ทุกแผ่น
+
+```mermaid
+erDiagram
+    TENANT ||--o{ COUNTERPARTY : "ผู้ขาย/ลูกค้า"
+    COUNTERPARTY ||--o{ SUPPLIER_QUOTE : "ข้อเสนอ (ฝึก 4)"
+    COUNTERPARTY ||--o{ RECEIVABLE : "ค้างจ่าย"
+    RECORD ||--o| RECEIVABLE : "ขายเชื่อ"
+    TENANT ||--o{ STOCK_ITEM : "ของที่ต้องดู"
+    STOCK_ITEM ||--o{ STOCK_COUNT : "นับได้วันนี้"
+    TENANT ||--o{ SALES_CHANNEL : has
+    PRODUCT ||--o{ PROMO_BUNDLE : "ชุดโปรโมชัน"
+    SALES_CHANNEL ||--o{ PROMO_BUNDLE : "ขายทาง"
+    TENANT ||--o{ LIABILITY : "หนี้สิน (ฝึก 11)"
+    TENANT ||--o{ FINANCE_SETTING : "เงินสดขั้นต่ำ"
+    WORKSHEET_TEMPLATE ||--o{ WORKSHEET_SUBMISSION : "ฉบับใบงาน"
+    TENANT ||--o{ WORKSHEET_SUBMISSION : has
+    WORKSHEET_SUBMISSION ||--o{ SCENARIO : "ลอง ถ้า..."
+    WORKSHEET_SUBMISSION ||--o| DECISION : "ฉันเลือกทำ 1 อย่าง"
+    TENANT ||--o{ DECISION_CRITERION : "เกณฑ์ที่ตั้งก่อน"
+    WORKSHEET_SUBMISSION ||--o{ SURVEY_TALLY : "ขีดนับ (ฝึก 8)"
+    TENANT ||--o{ TAX_CHECK : "เช็กลิสต์ภาษี 5 ข้อ"
+
+    COUNTERPARTY {
+        uuid id PK
+        uuid tenant_id FK
+        text kind "supplier | customer | both"
+        text name "ร้านของฝาก ก"
+        integer credit_days "ให้เครดิตกี่วัน (ลูกค้า)"
+    }
+    SUPPLIER_QUOTE {
+        uuid id PK
+        uuid counterparty_id FK
+        text item "เมล็ดทานตะวัน | ซองซิปพิมพ์ลาย"
+        numeric unit_price
+        numeric deduction_pct "หักชื้นและเศษ"
+        numeric shipping_thb
+        numeric min_qty
+        numeric setup_fee_thb "ค่าบล็อกพิมพ์ (ครั้งแรก)"
+        numeric deposit_pct
+        integer lead_days
+        text payment_terms
+        jsonb risk_flags "เงื่อนไขเสี่ยง 6 ข้อที่ติ๊ก"
+        numeric net_unit_price "ผลคำนวณ ไม่ใช่ AI"
+    }
+    RECEIVABLE {
+        uuid id PK
+        uuid sale_record_id FK
+        uuid counterparty_id FK
+        numeric amount_thb
+        date due_date "วันที่ขาย + credit_days"
+        numeric paid_thb
+        text status "open | partial | paid"
+    }
+    STOCK_ITEM {
+        uuid id PK
+        uuid tenant_id FK
+        text kind "raw_material | packaging | finished_good"
+        text name
+        uuid unit_id FK
+        numeric reorder_point "สั่งเมื่อเหลือ"
+        numeric unit_cost "ใช้คิดมูลค่าสต็อกในงบดุล"
+        uuid product_id FK "ถ้าเป็นสินค้าสำเร็จรูป"
+    }
+    STOCK_COUNT {
+        uuid id PK
+        uuid stock_item_id FK
+        date counted_on
+        numeric quantity
+    }
+    SALES_CHANNEL {
+        uuid id PK
+        uuid tenant_id FK
+        text name "หน้าร้าน | ร้านของฝาก | Facebook | LINE OA | TikTok"
+        text role "awareness | close | repeat"
+        numeric fee_pct "ค่าธรรมเนียม/GP เป็น % ของราคา"
+        integer payment_days "ได้เงินภายในกี่วัน"
+        numeric min_margin_per_unit "กติกากำไรต่อหน่วยขั้นต่ำ (ฝึก 5)"
+    }
+    PROMO_BUNDLE {
+        uuid id PK
+        uuid product_id FK
+        uuid channel_id FK
+        text name "ชุดคุ้ม B"
+        integer units "ซองต่อชุด"
+        numeric bundle_price
+        numeric shipping_thb
+        numeric box_thb
+    }
+    LIABILITY {
+        uuid id PK
+        uuid tenant_id FK
+        text creditor
+        numeric amount_thb
+        date due_date
+    }
+    FINANCE_SETTING {
+        uuid tenant_id PK
+        numeric min_cash_thb "ค่าตั้งต้น 10,000 บาทตามใบงาน ผู้ใช้แก้ได้"
+        numeric opening_cash_thb
+    }
+    WORKSHEET_TEMPLATE {
+        text code PK "F01 ... F15"
+        text version "ฉบับใบงาน"
+        text pack "product (MVP แรก) | service (อนาคต)"
+        text title_th
+        jsonb fields "ช่องในใบงาน"
+        jsonb feeds "ค่าที่ส่งต่อไปใบงานอื่น"
+    }
+    WORKSHEET_SUBMISSION {
+        uuid id PK
+        uuid tenant_id FK
+        text template_code FK
+        text template_version
+        text source "photo | typed_file | in_app"
+        jsonb answers "ค่าที่ยืนยันแล้วรายช่อง"
+        text status "draft | needs_confirm | confirmed"
+        timestamptz completed_at "ยกบัตรเขียว"
+    }
+    SCENARIO {
+        uuid id PK
+        uuid submission_id FK
+        jsonb changes "สิ่งที่ลองเปลี่ยน"
+        jsonb result "ผลคำนวณเทียบกับตอนนี้"
+        text formula_version
+    }
+    DECISION_CRITERION {
+        uuid id PK
+        uuid tenant_id FK
+        text metric "ชุดคุ้ม B ที่ขายได้ใน 7 วัน"
+        numeric go_threshold
+        timestamptz set_at "ต้องก่อนเริ่มทดลอง (G10)"
+        date evaluate_on
+    }
+    SURVEY_TALLY {
+        uuid id PK
+        uuid submission_id FK
+        text question
+        text answer
+        integer count
+    }
+    TAX_CHECK {
+        uuid id PK
+        uuid tenant_id FK
+        text item_code "revenue_1_8m | separate_account | income_tax_form | ce_rights | accountant"
+        boolean known
+        date checked_on
+    }
+```
+
+**หมายเหตุ:**
+- `RECORD_ITEM.counterparty_id` ในหัวข้อ 2.2 ชี้มาที่ `COUNTERPARTY` ตารางนี้ ✅
+- **ข้อมูลใบงานเก็บสองชั้น:** `WORKSHEET_SUBMISSION.answers` เก็บสิ่งที่ผู้ใช้เขียนตามใบงานไว้ทั้งแผ่น ส่วนค่าที่ระบบคำนวณต่อได้ (บิล สต็อก ลูกหนี้ ช่องทาง) แยกลงตารางของมัน เพื่อให้ใบงานอื่นอ่านจากแหล่งเดียว ตามตารางการไหลข้ามใบงาน ⚠️
+- `WORKSHEET_TEMPLATE` มีฉบับ และมี `pack` ไว้เป็นจุดขยายไปชุดใบงานบริการ (AD10) ตอนนี้มีแค่ `product`
+- `SCENARIO` และเกณฑ์ไปต่อ/ปรับ/หยุด คำนวณโดยเครื่องคำนวณเท่านั้น (G3, G10)
+
 ---
 
 ## 3. การแบ่งผู้เช่าและความปลอดภัยของข้อมูล (Multi-tenancy & Security)
@@ -466,23 +628,34 @@ Pat ตอบ (2 ธ.ค. 2569) ว่าเจ้าหน้าที่ DIPRO
 
 ระบบนับ "ผลงาน" (Workshop Output) จากข้อมูลที่มีอยู่แล้ว ไม่ต้องให้ผู้ใช้กรอกเพิ่ม ⚠️ เกณฑ์ "ทำเสร็จ" ด้านล่างเป็นข้อเสนอ
 
-| ผลงาน (ตามใบงาน) | นับว่าเสร็จเมื่อ | ตารางที่ใช้ |
+รายการผลงานอ่านจาก `worksheet_template` ไม่ฝังตายตัว (จุดขยาย AD10) ตารางด้านล่างคือรายการของชุดใบงานสินค้า ครบ 15 แผ่น ✅
+
+| ผลงาน (ตามใบงาน) | นับว่าเสร็จเมื่อ ⚠️ | ตารางที่ใช้ |
 |---|---|---|
 | ข้อมูลกลุ่ม (M0) | ชื่อ สินค้า สมาชิก มาตรฐาน ครบ | tenant, product |
-| สมุดบิล ฝึก 3 (M1) | มีบิลยืนยันแล้วครบ 4 สัปดาห์ | record |
-| ต้นทุนต่อหน่วย ภาคค่ำ (M3) | `cost_snapshot.completeness = complete` | cost_snapshot |
-| คาร์บอนและ ESG (M4) | มี carbon_result + ESG ≥ 6 ข้อมีหลักฐาน | carbon_result, esg_evidence |
-| วิเคราะห์ธุรกิจ ฝึก 1 (M2) | มีความเสี่ยง 3 อันดับ + เลือก 1 เรื่อง | swot_entry, decision |
-| งบ 5 บรรทัด / เงินสด ฝึก 10–11 (M5) | มีสรุปรายเดือนอย่างน้อย 1 เดือน | (คำนวณจาก record_item) |
-| แผนธุรกิจ ฝึก 9 (M6) | `business_plan.status = exported` | business_plan, export_file |
-| แผน 30 วัน ช่วง 15 (M8) | มีงาน และทำเสร็จ ≥ 1 งาน | action_plan, action_task |
+| ฝึก 1 ความเสี่ยง 3 อันดับ (M2) | มีความเสี่ยงที่ให้คะแนนแล้ว + เลือก 1 เรื่อง | worksheet_submission, decision |
+| ฝึก 2 ไอเดียต่อยอด (M9) | มีไอเดียที่ให้คะแนน + แผนภาพธุรกิจย่อ + เลือก 1 ไอเดีย | worksheet_submission, decision |
+| ฝึก 3 สมุดจดซื้อ–ขาย (M1) | มีกติกาสต็อก และบิลยืนยันแล้วครบ 4 สัปดาห์ | stock_item, record, receivable |
+| ฝึก 4 ราคาสุทธิผู้ขาย (M3) | มีข้อเสนออย่างน้อย 2 เจ้าที่คำนวณราคาสุทธิแล้ว | supplier_quote |
+| ภาคค่ำ 1 ต้นทุนต่อซองและชุดโปรโมชัน (M3) | `cost_snapshot.completeness = complete` + ชุดโปรโมชัน ≥ 1 ชุด | cost_snapshot, promo_bundle |
+| ฝึก 5 ช่องทาง 3 ทาง | มีช่องทางที่ตั้งค่าธรรมเนียมและวันได้เงิน ≥ 2 ช่อง | sales_channel |
+| ฝึก 6 แบรนด์และข่าว (M9) | มีข้อความแบรนด์ที่ผ่านตัวตรวจคำต้องห้าม | worksheet_submission |
+| ฝึก 7 ซองและบทคลิป (M9) | ซองมีคำครบ 5 อย่าง + บทคลิป 3 ส่วน | worksheet_submission |
+| ฝึก 8 ทดสอบตลาด | มีเกณฑ์ที่ตั้งก่อน + ผลขีดนับ + ผลตัดสิน | decision_criterion, survey_tally |
+| ภาคค่ำ 2 ภาพและคลิป (M9) | ส่งใบงานแล้ว | worksheet_submission |
+| ช่วง 11 งบกำไรขาดทุน 5 บรรทัด (M5) | มีงบอย่างน้อย 1 เดือน | (คำนวณจาก record_item, cost_snapshot) |
+| ฝึก 9 แผนธุรกิจ 9 ช่อง (M6) | `business_plan.status = exported` | business_plan, export_file |
+| ฝึก 10 เงินสด 4 สัปดาห์ (M5) | มีแผนเงินสด 4 สัปดาห์ที่ตั้งเงินสดขั้นต่ำแล้ว | finance_setting, record, receivable |
+| ฝึก 11 งบดุลและภาษี (M5) | มีงบดุลอย่างง่าย + ติ๊กเช็กลิสต์ภาษีครบ 5 ข้อ (รู้หรือไม่รู้) | stock_count, liability, tax_check |
+| ช่วง 15 แผน 30 วัน (M8) | มีงาน และทำเสร็จ ≥ 1 งาน | action_plan, action_task |
+| คาร์บอนและ ESG (M4) | มี carbon_result + ESG ≥ 6 ข้อมีหลักฐาน (ไม่ใช่ใบงาน แต่เป็นผลงานที่ระบบเพิ่ม) | carbon_result, esg_evidence |
 
 **โครง PDF รายกลุ่ม** (สร้างด้วยโมดูล document ตัวเดียวกับ PDF แผนธุรกิจ)
 
 1. หน้าปก: ชื่อกลุ่ม รุ่นอบรม จังหวัด วันที่ออกรายงาน
 2. ตารางสถานะผลงาน (ตารางด้านบน) ✅ / 🟡 / ⬜ พร้อมวันที่ทำล่าสุด
 3. ตัวเลขหลัก: ต้นทุนต่อหน่วย ราคาขาย กำไรต่อหน่วย คาร์บอนต่อหน่วย ยอดขายรายเดือน
-4. คำบรรยายสั้นต่อหัวข้อ ร่างโดย AI ตามกฎ G1–G9 (ทุกประโยคมีที่มา)
+4. คำบรรยายสั้นต่อหัวข้อ ร่างโดย AI ตามกฎ G1–G11 (ทุกประโยคมีที่มา)
 5. **จุดที่ควรเข้าไปส่งเสริม:** ผลงานที่ยังไม่ทำ ข้อมูลที่ขาด และคำถามที่กลุ่มจดไว้ว่า "ยังไม่มีข้อมูลยืนยัน" ([#17](https://github.com/narapat/DIPROM-AIP/issues/17))
 6. ภาคผนวก: รายการที่มา และข้อความ "ร่างโดยระบบจากข้อมูลของกลุ่ม"
 
@@ -533,9 +706,13 @@ flowchart LR
 | ผลคำนวณที่ขาดบางหมวดต้องมี `completeness = partial` และการ์ดแสดง 🟡 | เครื่องคำนวณ + การ์ด | ✅ guardrails ข้อ 3 |
 | `source_version.valid_until` ผ่านไปแล้ว → คำแนะนำที่อ้างอิงกลายเป็น `stale` | งานตั้งเวลารายวัน | ✅ G4 |
 | ตัวเลขในคำแนะนำต้องพบในข้อมูลที่อ้าง (Exact match) | ตัวตรวจ | ✅ G3 |
+| วันที่รับได้ทั้ง พ.ศ. และ ค.ศ. เก็บเป็นวันที่มาตรฐาน (ISO) แสดงผลเป็น พ.ศ. ปีที่กำกวมให้ถาม | บริการนำเข้าใบงานและบิล | ✅ ใบงาน "ปีเป็น พ.ศ." + มีผู้เข้าอบรมใส่ ค.ศ. |
+| ขายต่ำกว่า `floor_price` ต้องเตือนพร้อมจำนวนเงินที่เสีย | เครื่องคำนวณ | ✅ ฝึก 3 |
+| ผลรวมคำตอบของแต่ละคำถามในใบขีดนับต้องเท่าจำนวนผู้ตอบ | เครื่องคำนวณ | ✅ ฝึก 8 |
+| `decision_criterion.set_at` ต้องก่อนวันเริ่มทดลอง แก้หลังเห็นผลไม่ได้ (สร้างเกณฑ์ใหม่แทน) | บริการแผน | ✅ G10 |
 
 ## 7. คำถามที่ต้องตัดสินใจ (Open Questions)
 
 1. ระยะเวลาเก็บข้อมูลจริงที่แหล่งทุนและ EUDR ต้องการ (ตอนนี้ใส่ 5 ปีเป็นค่าตั้งต้น)
 2. ~~ต้องการรายงานรวมสำหรับหน่วยงานหรือไม่~~ ✅ ต้องการ: ตัวชี้วัดคือผลงานจาก workshop รูปแบบ PDF (ดูหัวข้อ 3.2 และ [#24](https://github.com/narapat/DIPROM-AIP/issues/24)) ที่ยังค้าง: เกณฑ์ "ทำเสร็จ" ของแต่ละผลงาน ควรให้ DIPROM ยืนยัน
-3. นำเข้าข้อมูลจากรูปใบงานวันอบรม: ใบงานทุกรุ่นใช้แบบเดียวกันหรือไม่ (กระทบการทำแม่แบบอ่านใบงาน)
+3. นำเข้าข้อมูลจากรูปใบงานวันอบรม: ใบงานทุกรุ่นใช้แบบเดียวกันหรือไม่ (กระทบการทำแม่แบบอ่านใบงาน) · พบแล้วว่าวิทยากรมีต้นฉบับเป็นไฟล์ และใบงานมีการแก้เป็นหลายฉบับ จึงออกแบบ `worksheet_template` ให้มีฉบับ ✅ ส่วนที่ยังค้างคือจะได้แม่แบบจากวิทยากรโดยตรงได้หรือไม่ ([#29](https://github.com/narapat/DIPROM-AIP/issues/29))
