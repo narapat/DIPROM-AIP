@@ -17,7 +17,7 @@ _ฉบับร่างแรก 2 ธ.ค. 2569 · กลับไป [สา
 ```mermaid
 flowchart TB
     OWNER["👩‍🌾 เจ้าของกลุ่ม / สมาชิก / ผู้ช่วย"]
-    ADV["🧑‍💼 เจ้าหน้าที่ DIPROM ⚠️"]
+    ADV["🧑‍💼 เจ้าหน้าที่ DIPROM<br/>อ่านอย่างเดียว"]
     CUR["📚 ผู้ดูแลเนื้อหา"]
     SYS["DIPROM-AIP SaaS"]
     LINE["LINE Platform<br/>LIFF, Messaging API, LINE Login"]
@@ -70,7 +70,7 @@ flowchart LR
 |---|---|---|
 | **LINE LIFF Web App** | หน้าจอหลักของป้าสมใจ 3 ปุ่มใหญ่ ✅ · ทำงานแบบ PWA เก็บรูปในเครื่องเมื่อเน็ตหลุด ⚠️ | ล็อกอินด้วย LINE Login ไม่ต้องตั้งรหัสผ่าน ✅ |
 | **LINE OA Chat** | ส่งรูปบิลหรือเสียงเข้าแชตได้เลย · แจ้งเตือนแผน 30 วัน · ส่งสรุปเข้ากลุ่ม | [#6](https://github.com/narapat/DIPROM-AIP/issues/6), [#10](https://github.com/narapat/DIPROM-AIP/issues/10), [#20](https://github.com/narapat/DIPROM-AIP/issues/20) |
-| **เว็บหลังบ้าน** | ผู้ดูแลเนื้อหาจัดการคลัง · เจ้าหน้าที่ดูกลุ่มที่ให้สิทธิ์ · ผู้ดูแลระบบดูคุณภาพ AI | [#18](https://github.com/narapat/DIPROM-AIP/issues/18), [#19](https://github.com/narapat/DIPROM-AIP/issues/19) |
+| **เว็บหลังบ้าน** | ผู้ดูแลเนื้อหาจัดการคลัง · เจ้าหน้าที่ DIPROM ดูกลุ่มที่ยินยอมแบบอ่านอย่างเดียว ดูรายงานรวม และส่งออก CSV/Excel · ผู้ดูแลระบบดูคุณภาพ AI | [#18](https://github.com/narapat/DIPROM-AIP/issues/18), [#19](https://github.com/narapat/DIPROM-AIP/issues/19) |
 | **API Service** | ตรวจสิทธิ์ ตั้ง `app.tenant_id` ให้ RLS · CRUD ทุกโมดูล | ไม่เรียก LLM ระหว่างคำขอ ยกเว้นคำถามสด |
 | **LINE Webhook Handler** | รับเหตุการณ์จาก LINE ตรวจลายเซ็น แล้วใส่คิว | ตอบ LINE ภายในเวลาที่กำหนด |
 | **Worker** | อ่านบิล · คำนวณต้นทุน/คาร์บอน · สร้างและตรวจคำแนะนำ · สร้าง PDF · ตรวจวันหมดอายุแหล่งอ้างอิง · ส่งแจ้งเตือน | งานทำซ้ำได้อย่างปลอดภัย (Idempotent) |
@@ -128,7 +128,7 @@ flowchart TB
 
 | โมดูล | ตารางหลัก (ดู [02](02-data-architecture.md)) | Issue |
 |---|---|---|
-| identity | tenant, app_user, membership, consent, subscription | [#4](https://github.com/narapat/DIPROM-AIP/issues/4), [#21](https://github.com/narapat/DIPROM-AIP/issues/21) |
+| identity | tenant, app_user, membership, consent, subscription, access_log | [#4](https://github.com/narapat/DIPROM-AIP/issues/4), [#21](https://github.com/narapat/DIPROM-AIP/issues/21) |
 | records | record, record_item, attachment, extraction_field | [#5](https://github.com/narapat/DIPROM-AIP/issues/5), [#6](https://github.com/narapat/DIPROM-AIP/issues/6) |
 | calc-engine | cost_snapshot, carbon_result, emission_factor | [#7](https://github.com/narapat/DIPROM-AIP/issues/7), [#8](https://github.com/narapat/DIPROM-AIP/issues/8) |
 | carbon-esg | esg_criterion, esg_evidence | [#8](https://github.com/narapat/DIPROM-AIP/issues/8), [#9](https://github.com/narapat/DIPROM-AIP/issues/9) |
@@ -138,6 +138,7 @@ flowchart TB
 | eudr | plot, raw_lot, lot_source | [#14](https://github.com/narapat/DIPROM-AIP/issues/14), [#15](https://github.com/narapat/DIPROM-AIP/issues/15) |
 | plan30 | action_plan, action_task | [#20](https://github.com/narapat/DIPROM-AIP/issues/20) |
 | ชั้น AI | source*, suggestion, citation, decision, ai_audit_log | [#16](https://github.com/narapat/DIPROM-AIP/issues/16)–[#19](https://github.com/narapat/DIPROM-AIP/issues/19) |
+| reporting | มุมมอง advisor_tenant_summary, program_aggregate (อ่านอย่างเดียว) | ยังไม่มี issue |
 | content (ระยะ 2) | – | [#22](https://github.com/narapat/DIPROM-AIP/issues/22), [#23](https://github.com/narapat/DIPROM-AIP/issues/23) |
 
 ---
