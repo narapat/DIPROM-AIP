@@ -25,3 +25,4 @@ DIPROM-AIP คือโครงการคิดค้น วิเครา�
 | `source-material/DIPROM-AI-AgriIndustry.pdf` | เอกสารประกอบการอบรม การใช้ปัญญาประดิษฐ์ (AI) สำหรับเกษตรอุตสาหกรรม (Agro-Industry) ของ DIPROM |
 | `docs/workshop-feature-mapping.md` | ตารางจับคู่แบบฝึกหัดในการอบรมกับฟีเจอร์ (Feature) ของ SaaS |
 | `docs/government-platform-scan.md` | สำรวจซอฟต์แวร์และแพลตฟอร์มภาครัฐสำหรับ SME และเกษตรกร พร้อมช่องว่างและจุดยืนของ SaaS |
+| `docs/personas.md` | กลุ่มผู้ใช้เป้าหมาย (Persona) 3 กลุ่ม: วิสาหกิจชุมชน ผู้ประกอบการแปรรูปรายย่อย และทายาทเกษตรรุ่นใหม่ |
