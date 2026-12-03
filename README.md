@@ -43,5 +43,5 @@ DIPROM-AIP คือโครงการคิดค้น วิเครา�
 | `docs/media-studio.md` | สตูดิโอภาพและวิดีโอ (M10): ภาพจากแม่แบบ ตกแต่งรูปสินค้าจริง โลโก้ วิดีโอสไลด์ กติกา ต้นทุน และโควตา |
 | `docs/ai-suggestion-guardrails.md` | การกำกับ AI Suggestion ให้ทุกคำแนะนำมีแหล่งที่มาจริง (Grounded AI) กฎ G1–G13 ที่มาจากกติกาในใบงาน |
 | `docs/sustainability-esg-eudr-carbon.md` | การออกแบบ ESG, EUDR และคาร์บอนฟุตพริ้นต์ พร้อมแหล่งอ้างอิง |
-| `docs/architecture/` | เอกสารสถาปัตยกรรมตาม TOGAF: วิสัยทัศน์ ธุรกิจ (Business) ข้อมูล (Data, PostgreSQL) แอปพลิเคชัน (Application) และเทคโนโลยี (Technology) พร้อมแผนภาพ Mermaid · มีสำเนาใน [Google Doc v3](https://docs.google.com/document/d/1Z8XMMytRavBzOQ_xPZQlhypjeBtH0fqBt2mIwksqx1w/edit) (GitHub เป็นต้นฉบับ) |
+| `docs/architecture/` | เอกสารสถาปัตยกรรมตาม TOGAF: วิสัยทัศน์ ธุรกิจ (Business) ข้อมูล (Data, PostgreSQL) แอปพลิเคชัน (Application) และเทคโนโลยี (Technology) พร้อมแผนภาพ Mermaid · มีสำเนาใน [Google Doc v4](https://docs.google.com/document/d/1-QhtsOJjtWcCme-E1uYiqJAvIxMFyAO94dKFefJWTuE/edit) (GitHub เป็นต้นฉบับ) |
 | `.github/ISSUE_TEMPLATE/user-story.yml` | แบบฟอร์ม Issue สำหรับ User Story (JTBD) |
