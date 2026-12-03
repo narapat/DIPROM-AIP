@@ -10,6 +10,7 @@ _ฉบับร่างแรก 2 ธ.ค. 2569 · กลับไป [สา
 - ข้อมูลแบ่งเป็น **6 โดเมน** ตามความสามารถทางธุรกิจใน [01](01-business-architecture.md) โดยมี **รายการบันทึก (`record_item`) เป็นแกน** ทุกตัวเลขต้นทุน คาร์บอน และ ESG คำนวณจากตารางนี้ ✅ (หลัก AP2)
 - แยกผู้เช่าด้วย **คอลัมน์ `tenant_id` + Row-Level Security (RLS)** ⚠️ และแยก "ข้อมูลกลาง" (คลังแหล่งอ้างอิง ค่าการปล่อยก๊าซ) ที่ทุกผู้เช่าอ่านร่วมกันได้ แต่แก้ได้เฉพาะผู้ดูแลเนื้อหา
 - **ข้อมูลตามใบงาน** (คู่ค้า สต็อก ลูกหนี้ ช่องทางขาย ชุดโปรโมชัน หนี้สิน เกณฑ์ตัดสินใจ และการส่งใบงานแต่ละแผ่น) อยู่ในหัวข้อ 2.6 ✅ เพิ่มหลังตรวจใบงานจริง
+- **สื่อที่ระบบสร้าง** (ภาพจากแม่แบบ ภาพตกแต่ง โลโก้ วิดีโอสไลด์) อยู่ในหัวข้อ 2.7 ✅ เพิ่ม 3 ธ.ค. 2569 เก็บไฟล์ใน Object Storage และจำว่าภาพแต่ละชิ้นสร้างจากข้อมูลชุดไหน
 - ทุกค่าที่อ้างอิงภายนอก (เช่น Emission Factor) **เก็บแบบมีฉบับ (Versioned)** ผลคำนวณจึงย้อนได้ว่าใช้ฉบับไหน ✅ (กฎ G4)
 
 ---
@@ -23,7 +24,7 @@ flowchart LR
         D2["② ธุรกรรม<br/>record, record_item, attachment"]
         D3["③ การผลิตและต้นทุน<br/>product, production_batch, cost_snapshot"]
         D4["④ ความยั่งยืน<br/>carbon_result, esg_evidence, plot, lot"]
-        D5["⑤ แผนและเอกสาร<br/>business_plan, action_plan, export"]
+        D5["⑤ แผนและเอกสาร<br/>business_plan, action_plan, export,<br/>media_asset"]
         D6T["⑥ก AI ของผู้เช่า<br/>suggestion, citation, decision"]
     end
     subgraph G["ข้อมูลกลาง (อ่านร่วม แก้โดยผู้ดูแล)"]
@@ -344,7 +345,7 @@ erDiagram
 
 ### 2.5 AI ที่อ้างที่มา และคลังแหล่งอ้างอิง (Grounded AI & Source Registry)
 
-โครงนี้ทำให้กฎ G1–G11 ใน [ai-suggestion-guardrails.md](../ai-suggestion-guardrails.md) บังคับใช้ได้ด้วยข้อมูล ✅
+โครงนี้ทำให้กฎ G1–G13 ใน [ai-suggestion-guardrails.md](../ai-suggestion-guardrails.md) บังคับใช้ได้ด้วยข้อมูล ✅
 
 ```mermaid
 erDiagram
@@ -583,6 +584,75 @@ erDiagram
 - `WORKSHEET_TEMPLATE` มีฉบับ และมี `pack` ไว้เป็นจุดขยายไปชุดใบงานบริการ (AD10) ตอนนี้มีแค่ `product`
 - `SCENARIO` และเกณฑ์ไปต่อ/ปรับ/หยุด คำนวณโดยเครื่องคำนวณเท่านั้น (G3, G10)
 
+### 2.7 สื่อภาพและวิดีโอ (Media Studio) · [media-studio.md](../media-studio.md)
+
+เพิ่ม 3 ธ.ค. 2569 ✅ ตามที่ Pat เห็นด้วยกับแนวทาง "แม่แบบ + ข้อมูลในระบบ" · Issue [#41](https://github.com/narapat/DIPROM-AIP/issues/41)–[#45](https://github.com/narapat/DIPROM-AIP/issues/45)
+
+```mermaid
+erDiagram
+    TENANT ||--o| BRAND_KIT : "ชุดแบรนด์"
+    BRAND_KIT }o--o| MEDIA_ASSET : "โลโก้ที่เลือก"
+    MEDIA_TEMPLATE ||--o{ MEDIA_ASSET : "สร้างจากแม่แบบ"
+    TENANT ||--o{ MEDIA_ASSET : has
+    MEDIA_ASSET }o--o| ATTACHMENT : "รูปจริงต้นฉบับ"
+    MEDIA_ASSET }o--o{ MEDIA_ASSET : "ภาพที่ใช้ในวิดีโอ"
+    TENANT ||--o{ MEDIA_JOB : "งานสร้างสื่อ"
+    MEDIA_JOB ||--o| MEDIA_ASSET : "ผลลัพธ์"
+    MEDIA_JOB }o--o| AI_AUDIT_LOG : "ถ้าเรียกโมเดล"
+    TENANT ||--o{ MEDIA_QUOTA_USAGE : "ต่อเดือน"
+
+    BRAND_KIT {
+        uuid id PK
+        uuid tenant_id FK
+        uuid logo_asset_id FK
+        text primary_color
+        text font_code "ฟอนต์ไทยจากชุดที่ระบบมี"
+        jsonb contact "เบอร์โทร QR LINE"
+    }
+    MEDIA_TEMPLATE {
+        uuid id PK
+        text code "bmc | customer_card | price_tag | promo_poster | pouch_mockup | slideshow"
+        int version
+        text pack "product (จุดขยาย AD10)"
+        text aspect_ratios "1:1 | 4:5 | 9:16 | 16:9 | A6"
+        jsonb slots "ช่องข้อมูลและที่มาที่ต้องใช้"
+    }
+    MEDIA_ASSET {
+        uuid id PK
+        uuid tenant_id FK
+        text kind "template_image | enhanced_photo | ai_illustration | logo | video"
+        uuid template_id FK "null ถ้าไม่ได้มาจากแม่แบบ"
+        uuid source_attachment_id FK "รูปจริงต้นฉบับ (G13)"
+        jsonb data_snapshot "ค่าที่วางบนภาพ + รหัสที่มา (G3)"
+        text data_hash "เทียบกับข้อมูลปัจจุบัน"
+        boolean ai_generated "ติดป้ายและเมตาดาตา"
+        text storage_key
+        text sha256
+        text status "ready | stale | archived"
+    }
+    MEDIA_JOB {
+        uuid id PK
+        uuid tenant_id FK
+        text tier "1 | 2 | 3 | 4"
+        text status "queued | running | done | failed | rejected"
+        text reject_reason "คำต้องห้าม | สินค้าถูกแก้ | เกินโควตา"
+        uuid ai_audit_log_id FK
+    }
+    MEDIA_QUOTA_USAGE {
+        uuid tenant_id FK
+        date month
+        text tier
+        int used
+        int quota_limit "อ่านจาก subscription"
+    }
+```
+
+**หมายเหตุ:**
+- ภาพระดับ 1 **ไม่เก็บตัวเลขซ้ำเป็นข้อมูลจริง** `data_snapshot` เป็นสำเนา ณ วันสร้างไว้แสดงที่มา ส่วนข้อมูลจริงยังอยู่ที่ `promo_bundle`, `plan_section` และ `worksheet_submission` ตามหลัก AP2 เมื่อ `data_hash` ไม่ตรงกับข้อมูลปัจจุบัน ภาพเปลี่ยนเป็น `stale` และแสดงป้าย "ราคาเก่า"
+- ภาพที่ AI มีส่วนสร้าง (`ai_generated = true`) ต้องมี `ai_audit_log` ที่บอกโมเดล ค่าใช้จ่าย และผลตรวจ (G12, G13)
+- โควตาอ่านค่าจาก `subscription` จึงเปลี่ยนตามผู้จ่ายเงินได้โดยไม่แก้โครงสร้าง ⚠️
+- ไฟล์สื่อเป็นของกลุ่ม ส่งออกและลบตามคำขอได้เหมือนข้อมูลอื่น ([#35](https://github.com/narapat/DIPROM-AIP/issues/35))
+
 ---
 
 ## 3. การแบ่งผู้เช่าและความปลอดภัยของข้อมูล (Multi-tenancy & Security)
@@ -655,7 +725,7 @@ Pat ตอบ (2 ธ.ค. 2569) ว่าเจ้าหน้าที่ DIPRO
 1. หน้าปก: ชื่อกลุ่ม รุ่นอบรม จังหวัด วันที่ออกรายงาน
 2. ตารางสถานะผลงาน (ตารางด้านบน) ✅ / 🟡 / ⬜ พร้อมวันที่ทำล่าสุด
 3. ตัวเลขหลัก: ต้นทุนต่อหน่วย ราคาขาย กำไรต่อหน่วย คาร์บอนต่อหน่วย ยอดขายรายเดือน
-4. คำบรรยายสั้นต่อหัวข้อ ร่างโดย AI ตามกฎ G1–G11 (ทุกประโยคมีที่มา)
+4. คำบรรยายสั้นต่อหัวข้อ ร่างโดย AI ตามกฎ G1–G13 (ทุกประโยคมีที่มา)
 5. **จุดที่ควรเข้าไปส่งเสริม:** ผลงานที่ยังไม่ทำ ข้อมูลที่ขาด และคำถามที่กลุ่มจดไว้ว่า "ยังไม่มีข้อมูลยืนยัน" ([#17](https://github.com/narapat/DIPROM-AIP/issues/17))
 6. ภาคผนวก: รายการที่มา และข้อความ "ร่างโดยระบบจากข้อมูลของกลุ่ม"
 

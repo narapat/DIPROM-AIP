@@ -1,6 +1,6 @@
 # สถาปัตยกรรมแอปพลิเคชัน (Application Architecture) · TOGAF ระยะ C
 
-_ฉบับร่างแรก 2 ธ.ค. 2569 · กลับไป [สารบัญ](README.md)_
+_ฉบับร่างแรก 2 ธ.ค. 2569 · เพิ่มโมดูลสื่อ (media) และโหมดห้องอบรม 3 ธ.ค. 2569 · กลับไป [สารบัญ](README.md)_
 
 **สัญลักษณ์:** ✅ = มีที่มาจากเอกสารในโครงการ · ⚠️ = สมมติฐานหรือข้อเสนอ
 
@@ -9,6 +9,8 @@ _ฉบับร่างแรก 2 ธ.ค. 2569 · กลับไป [สา
 - เสนอ **แอปเดียวแบ่งโมดูลชัด (Modular Monolith)** ⚠️ 1 บริการ API + 1 บริการงานเบื้องหลัง (Worker) ใช้ฐานข้อมูล PostgreSQL ร่วมกัน เหมาะกับทีมเล็กและยังแยกเป็นบริการย่อยได้ภายหลัง
 - หน้าบ้าน (Frontend) มี 3 ส่วน: **LINE LIFF สำหรับผู้ใช้** · **LINE OA สำหรับแจ้งเตือนและรับรูป/เสียง** · **เว็บหลังบ้านสำหรับเจ้าหน้าที่และผู้ดูแลเนื้อหา**
 - **ชั้น AI แยกเป็นโมดูลของตัวเอง** และเรียกตัวเลขจากเครื่องคำนวณผ่านเครื่องมือ (Tool Call) เท่านั้น ✅ (กฎ G3) งาน AI ส่วนใหญ่ทำล่วงหน้าในงานเบื้องหลังหลังจดบิล ไม่ทำสดตอนเปิดหน้า ✅ (ข้อเสนอเรื่องค่าใช้จ่ายใน guardrails)
+- **โมดูลสื่อ (media, M10)** อยู่ในแอปเดิม วาดภาพจากแม่แบบด้วยเครื่องสร้าง PDF ตัวเดิม (HTML → PNG) และประกอบวิดีโอใน Worker ✅ (Pat 3 ธ.ค. 2569) ดู [media-studio.md](../media-studio.md)
+- **โหมดห้องอบรม** วิทยากรเปลี่ยนขั้นแล้วหน้าจอทุกกลุ่มเปลี่ยนตาม ใช้การดึงสถานะเป็นระยะ (Polling) ทุก 3–5 วินาที ⚠️ ไม่ต้องเพิ่มบริการ WebSocket [#46](https://github.com/narapat/DIPROM-AIP/issues/46)
 
 ---
 
@@ -22,6 +24,7 @@ flowchart TB
     SYS["DIPROM-AIP SaaS"]
     LINE["LINE Platform<br/>LIFF, Messaging API, LINE Login"]
     LLM["ผู้ให้บริการ LLM<br/>(รองรับ Citations)"]
+    IMG["บริการแก้/สร้างภาพ + TTS ไทย<br/>(ระยะ 2 ⚠️)"]
     OCR["บริการอ่านภาพ/เสียง<br/>OCR, Speech-to-Text ภาษาไทย"]
     GOV["แหล่งข้อมูลรัฐ<br/>อบก., ประกาศแหล่งทุน, แผนที่ป่าไม้ ⚠️"]
     EU["ผู้ซื้อ / ระบบ EU TRACES ⚠️"]
@@ -31,6 +34,7 @@ flowchart TB
     CUR --> SYS
     SYS --> LLM
     SYS --> OCR
+    SYS -.-> IMG
     CUR -. "ดาวน์โหลดเอกสารเข้าคลัง" .-> GOV
     SYS -. "ไฟล์ GeoJSON (ผ่านผู้ใช้)" .-> EU
 ```
@@ -73,7 +77,7 @@ flowchart LR
 | **เว็บหลังบ้าน** | ผู้ดูแลเนื้อหาจัดการคลัง · เจ้าหน้าที่ DIPROM ดูกลุ่มที่ยินยอมแบบอ่านอย่างเดียว ดูรายงานรวม และดาวน์โหลดรายงานผลงานจากการอบรมเป็น PDF · ผู้ดูแลระบบดูคุณภาพ AI | [#18](https://github.com/narapat/DIPROM-AIP/issues/18), [#19](https://github.com/narapat/DIPROM-AIP/issues/19), [#24](https://github.com/narapat/DIPROM-AIP/issues/24) |
 | **API Service** | ตรวจสิทธิ์ ตั้ง `app.tenant_id` ให้ RLS · CRUD ทุกโมดูล | ไม่เรียก LLM ระหว่างคำขอ ยกเว้นคำถามสด |
 | **LINE Webhook Handler** | รับเหตุการณ์จาก LINE ตรวจลายเซ็น แล้วใส่คิว | ตอบ LINE ภายในเวลาที่กำหนด |
-| **Worker** | อ่านบิล · คำนวณต้นทุน/คาร์บอน · สร้างและตรวจคำแนะนำ · สร้าง PDF · ตรวจวันหมดอายุแหล่งอ้างอิง · ส่งแจ้งเตือน | งานทำซ้ำได้อย่างปลอดภัย (Idempotent) |
+| **Worker** | อ่านบิล · คำนวณต้นทุน/คาร์บอน · สร้างและตรวจคำแนะนำ · สร้าง PDF · สร้างภาพจากแม่แบบและประกอบวิดีโอสไลด์ · ตรวจวันหมดอายุแหล่งอ้างอิง · ส่งแจ้งเตือน | งานทำซ้ำได้อย่างปลอดภัย (Idempotent) |
 
 ## 3. โมดูลภายในแอป (Components · C4 ระดับ 3)
 
@@ -97,6 +101,7 @@ flowchart TB
         FUND["funding (M6)"]
         EUDR["eudr (M7)"]
         PLAN["plan30 (M8)"]
+        MEDIA["media (M10)<br/>แม่แบบ ชุดแบรนด์ วิดีโอ"]
     end
     subgraph AI["ชั้น AI ที่อ้างที่มา"]
         REG["source-registry"]
@@ -107,7 +112,7 @@ flowchart TB
     end
     subgraph SUP["บริการเสริม"]
         EXTR["extraction<br/>OCR / เสียง"]
-        DOC["document<br/>สร้าง PDF / GeoJSON"]
+        DOC["document<br/>สร้าง PDF / PNG / GeoJSON"]
         NOTI["notification<br/>LINE push"]
     end
 
@@ -125,6 +130,9 @@ flowchart TB
     FUND --> DOC
     EUDR --> DOC
     PLAN --> NOTI
+    MEDIA --> CALC
+    MEDIA --> DOC
+    MEDIA --> NOTI
     FIN --> NOTI
 ```
 
@@ -143,6 +151,8 @@ flowchart TB
 | ชั้น AI | source*, suggestion, citation, decision, ai_audit_log | [#16](https://github.com/narapat/DIPROM-AIP/issues/16)–[#19](https://github.com/narapat/DIPROM-AIP/issues/19) |
 | reporting | มุมมอง advisor_tenant_summary, program_aggregate (อ่านอย่างเดียว) + สร้าง PDF รายงานผลงานผ่านโมดูล document | [#24](https://github.com/narapat/DIPROM-AIP/issues/24) |
 | content | worksheet_submission (ฝึก 6, 7, ภาคค่ำ 2) · ตัวตรวจคำต้องห้าม (P1) · ไอเดียจากของเหลือ (ระยะ 2) | [#22](https://github.com/narapat/DIPROM-AIP/issues/22), [#23](https://github.com/narapat/DIPROM-AIP/issues/23) |
+| media (M10) | brand_kit, media_template, media_asset, media_job, media_quota_usage · อ่านราคาและชุดโปรโมชันจาก calc-engine · ทุกข้อความผ่านตัวตรวจคำต้องห้ามของ content ก่อนวาด | [#41](https://github.com/narapat/DIPROM-AIP/issues/41)–[#45](https://github.com/narapat/DIPROM-AIP/issues/45) |
+| cohort | โหมดห้องอบรม: ขั้นปัจจุบันของรุ่น (`program.current_step` ⚠️) · กระดานความคืบหน้า · QR เชิญ | [#30](https://github.com/narapat/DIPROM-AIP/issues/30), [#31](https://github.com/narapat/DIPROM-AIP/issues/31), [#46](https://github.com/narapat/DIPROM-AIP/issues/46), [#47](https://github.com/narapat/DIPROM-AIP/issues/47) |
 
 ---
 
@@ -189,6 +199,8 @@ sequenceDiagram
 | ประกาศแหล่งทุน | รายการทุนและวันปิดรับ | ผู้ดูแลนำเข้า | ✅ ตามกติกาคลัง |
 | แผนที่ป่าไม้ | ตรวจแปลงทับป่า (EUDR) | ชั้นข้อมูลแผนที่นำเข้า PostGIS | ⚠️ ระยะ 2 ต้องหาชุดข้อมูล |
 | Farmbook / ทะเบียนเกษตรกร | เชื่อมเลขทะเบียน | API | ⚠️ ยังไม่รู้ว่ามี API ให้ใช้ |
+| บริการแก้/สร้างภาพ (Image Edit / Generation) | ตกแต่งพื้นหลังรูปจริง โลโก้ ภาพประกอบ (ระดับ 2–3) | HTTPS API ผ่าน Worker | ⚠️ ระยะ 2 · เลือกเจ้าที่ทำ Inpainting ด้วย Mask ได้ และไม่นำภาพไปฝึกโมเดล |
+| Text-to-Speech ภาษาไทย | เสียงพูดในวิดีโอสไลด์ (ระดับ 4) | HTTPS API | ⚠️ ระยะ 2 ต้องทดสอบความเป็นธรรมชาติของเสียงไทย |
 | EU TRACES | ระบบรับ Due Diligence Statement | ไม่เชื่อมตรง ส่งไฟล์ GeoJSON ให้ผู้ซื้อ | ✅ ตามการออกแบบ EUDR |
 
 ## 6. ข้อกำหนดที่ไม่ใช่ฟังก์ชัน (Non-functional Requirements) ⚠️
@@ -201,4 +213,8 @@ sequenceDiagram
 | ความพร้อมใช้งาน (Availability) | 99.5% ต่อเดือน | ไม่ใช่ระบบวิกฤต แต่ต้องใช้ได้ช่วงอบรม |
 | ความถูกต้องของที่มา | ≥ 98% (ตามตัวชี้วัดใน guardrails ✅) | หลัก AP3 |
 | การเข้าถึง (Accessibility) | ตัวอักษร ≥ 18pt ✅ ปุ่มใหญ่ อ่านออกเสียงได้ | ผู้ใช้วัย 45+ |
+| จอเล็ก (Mobile-first) | ใช้ได้ครบที่จอกว้าง 360 px ไม่มีเลื่อนแนวนอน ไม่มีฟีเจอร์ที่ต้องใช้คอมพิวเตอร์ ✅ | Pat เห็นในห้องอบรมว่าผู้เข้าอบรมใช้มือถือจอเล็กเป็นหลัก [#48](https://github.com/narapat/DIPROM-AIP/issues/48) |
+| สร้างภาพจากแม่แบบ | < 5 วินาที ⚠️ | กดปุ่มเดียวได้ภาพ [#41](https://github.com/narapat/DIPROM-AIP/issues/41) |
+| วิดีโอสไลด์ | เสร็จภายใน 2 นาที แจ้งใน LINE ไฟล์ ≤ 20 MB ⚠️ | ส่งต่อใน LINE ได้ [#45](https://github.com/narapat/DIPROM-AIP/issues/45) |
+| โหมดห้องอบรม | หน้าจอผู้เข้าอบรมเปลี่ยนตามวิทยากรภายใน 5 วินาที รองรับ 50 กลุ่มพร้อมกัน ⚠️ | [#46](https://github.com/narapat/DIPROM-AIP/issues/46) |
 | ขยายได้ | 10,000 กลุ่ม บนเครื่องฐานข้อมูลตัวเดียว | ขนาดผู้เข้าอบรม DIPROM ต่อปี ⚠️ ต้องถามตัวเลขจริง |

@@ -21,12 +21,14 @@ DIPROM-AIP คือโครงการคิดค้น วิเครา�
 - ผู้ใช้หลัก (Primary Persona) คือ **ป้าสมใจ ประธานวิสาหกิจชุมชน** ที่กรอกข้อมูลเอง ดู [personas.md](docs/personas.md)
 - **MVP แรกเน้นธุรกิจขายสินค้า** ธุรกิจบริการไว้ MVP ถัดไป แต่ออกแบบให้ขยายได้ (AD10) ดู [architecture/README.md](docs/architecture/README.md) หัวข้อ 5
 - ฐานข้อมูลหลักคือ **PostgreSQL** (AD1)
-- **AI ทุกคำแนะนำต้องมีที่มา** ตามกฎ G1–G11 ใน [ai-suggestion-guardrails.md](docs/ai-suggestion-guardrails.md)
+- **AI ทุกคำแนะนำต้องมีที่มา** ตามกฎ G1–G13 ใน [ai-suggestion-guardrails.md](docs/ai-suggestion-guardrails.md)
 - ออกแบบตาม **ใบงานจริง 15 แผ่น** ของการอบรม ดู [workshop-feature-mapping.md](docs/workshop-feature-mapping.md)
+- **สร้างภาพและวิดีโอด้วยแม่แบบ + ข้อมูลในระบบ** ใช้ AI เฉพาะส่วนตกแต่ง ภาพจากแม่แบบอยู่ใน MVP 1 (AD12) ดู [media-studio.md](docs/media-studio.md)
+- **มือถือจอเล็กก่อน ไม่ต้องพิมพ์ ไม่ต้องมีอีเมล** ตามปัญหาที่เห็นในห้องอบรมจริง (AP10) ดู [mvp-modules-and-ux.md](docs/mvp-modules-and-ux.md) หัวข้อ 4.4
 
 **ยังไม่ตัดสิน** ⚠️ ใครเป็นผู้จ่ายเงิน (ผู้ใช้หรือหน่วยงานรัฐ)
 
-**ติดตามงาน:** User Story (JTBD) 26 เรื่องอยู่ใน [GitHub Issues](https://github.com/narapat/DIPROM-AIP/issues?q=is%3Aissue+label%3Atype%3Auser-story) (#4–#29) จัดลำดับ P0/P1/P2 ตารางรวมอยู่ใน [mvp-modules-and-ux.md](docs/mvp-modules-and-ux.md) หัวข้อ 5
+**ติดตามงาน:** User Story (JTBD) 45 เรื่องอยู่ใน [GitHub Issues](https://github.com/narapat/DIPROM-AIP/issues?q=is%3Aissue+label%3Atype%3Auser-story) (#4–#48) จัดลำดับ P0/P1/P2 ตารางรวมอยู่ใน [mvp-modules-and-ux.md](docs/mvp-modules-and-ux.md) หัวข้อ 5
 
 ## โครงสร้างเอกสาร (Repository Contents)
 
@@ -38,7 +40,8 @@ DIPROM-AIP คือโครงการคิดค้น วิเครา�
 | `docs/government-platform-scan.md` | สำรวจซอฟต์แวร์และแพลตฟอร์มภาครัฐสำหรับ SME และเกษตรกร พร้อมช่องว่างและจุดยืนของ SaaS |
 | `docs/personas.md` | กลุ่มผู้ใช้เป้าหมาย (Persona) 3 กลุ่ม: วิสาหกิจชุมชน (ผู้ใช้หลัก) ผู้ประกอบการแปรรูปรายย่อย และทายาทเกษตรรุ่นใหม่ พร้อมเคสอ้างอิง "สุขใจ" |
 | `docs/mvp-modules-and-ux.md` | โมดูลของ MVP, ประสบการณ์ใช้งานสำหรับป้าสมใจ และตาราง User Story (JTBD) ที่ลิงก์ไปยัง GitHub Issues |
-| `docs/ai-suggestion-guardrails.md` | การกำกับ AI Suggestion ให้ทุกคำแนะนำมีแหล่งที่มาจริง (Grounded AI) กฎ G1–G11 ที่มาจากกติกาในใบงาน |
+| `docs/media-studio.md` | สตูดิโอภาพและวิดีโอ (M10): ภาพจากแม่แบบ ตกแต่งรูปสินค้าจริง โลโก้ วิดีโอสไลด์ กติกา ต้นทุน และโควตา |
+| `docs/ai-suggestion-guardrails.md` | การกำกับ AI Suggestion ให้ทุกคำแนะนำมีแหล่งที่มาจริง (Grounded AI) กฎ G1–G13 ที่มาจากกติกาในใบงาน |
 | `docs/sustainability-esg-eudr-carbon.md` | การออกแบบ ESG, EUDR และคาร์บอนฟุตพริ้นต์ พร้อมแหล่งอ้างอิง |
 | `docs/architecture/` | เอกสารสถาปัตยกรรมตาม TOGAF: วิสัยทัศน์ ธุรกิจ (Business) ข้อมูล (Data, PostgreSQL) แอปพลิเคชัน (Application) และเทคโนโลยี (Technology) พร้อมแผนภาพ Mermaid · มีสำเนาใน [Google Doc v3](https://docs.google.com/document/d/1Z8XMMytRavBzOQ_xPZQlhypjeBtH0fqBt2mIwksqx1w/edit) (GitHub เป็นต้นฉบับ) |
 | `.github/ISSUE_TEMPLATE/user-story.yml` | แบบฟอร์ม Issue สำหรับ User Story (JTBD) |

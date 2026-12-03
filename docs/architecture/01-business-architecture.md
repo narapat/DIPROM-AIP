@@ -7,7 +7,7 @@ _ฉบับร่างแรก 2 ธ.ค. 2569 · กลับไป [สา
 ## สรุปสั้น (TL;DR)
 
 - ระบบสร้างคุณค่าผ่าน **สายธารคุณค่าหลัก 1 สาย:** "จากห้องอบรม สู่แผนขอทุนที่ยื่นได้" ซึ่งเดินตามลำดับใบงาน DIPROM
-- แบ่งความสามารถทางธุรกิจ (Business Capability) เป็น **6 กลุ่ม** ที่ผูกกับโมดูล M0–M9 และ User Story #4–#29
+- แบ่งความสามารถทางธุรกิจ (Business Capability) เป็น **7 กลุ่ม** ที่ผูกกับโมดูล M0–M10 และ User Story #4–#48 (เพิ่มกลุ่ม 7 สื่อขายและนำเสนอ 3 ธ.ค. 2569)
 - ผู้มีบทบาทในระบบมี **8 บทบาท** ป้าสมใจเป็นศูนย์กลาง ส่วนผู้ช่วย วิทยากร เจ้าหน้าที่ และผู้ดูแลเนื้อหาเป็นบทบาทเสริม (persona ของแต่ละบทบาทอยู่ใน [personas.md](../personas.md))
 
 ---
@@ -88,6 +88,11 @@ flowchart TB
         C62["6.2 สร้างและตรวจคำแนะนำ"]
         C63["6.3 บันทึกตรวจสอบ"]
     end
+    subgraph C7["7 สื่อขายและนำเสนอ"]
+        C71["7.1 ภาพจากแม่แบบ"]
+        C72["7.2 ภาพตกแต่งและโลโก้ด้วย AI"]
+        C73["7.3 วิดีโอสไลด์"]
+    end
 ```
 
 | ความสามารถ | โมดูล | ระดับความสำคัญ | Issue |
@@ -111,6 +116,9 @@ flowchart TB
 | 6.1 คลังแหล่งอ้างอิง | ชั้น AI | P0 | [#18](https://github.com/narapat/DIPROM-AIP/issues/18) |
 | 6.2 สร้างและตรวจคำแนะนำ | ชั้น AI | P0 | [#16](https://github.com/narapat/DIPROM-AIP/issues/16), [#17](https://github.com/narapat/DIPROM-AIP/issues/17), [#19](https://github.com/narapat/DIPROM-AIP/issues/19) |
 | 6.3 บันทึกตรวจสอบ | ชั้น AI | P0 | [#19](https://github.com/narapat/DIPROM-AIP/issues/19) |
+| 7.1 ภาพจากแม่แบบ (แผน 9 ช่อง การ์ดลูกค้า ป้ายราคา โปสเตอร์) | M10 | P1 | [#41](https://github.com/narapat/DIPROM-AIP/issues/41), [#42](https://github.com/narapat/DIPROM-AIP/issues/42) |
+| 7.2 ภาพตกแต่งรูปจริงและโลโก้ด้วย AI | M10 | P2 | [#43](https://github.com/narapat/DIPROM-AIP/issues/43), [#44](https://github.com/narapat/DIPROM-AIP/issues/44) |
+| 7.3 วิดีโอสไลด์ | M10 | P2 | [#45](https://github.com/narapat/DIPROM-AIP/issues/45) |
 | (ระยะ 2) ไอเดียและคอนเทนต์ | M9 | P2 | [#22](https://github.com/narapat/DIPROM-AIP/issues/22), [#23](https://github.com/narapat/DIPROM-AIP/issues/23) |
 
 ---
